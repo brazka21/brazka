@@ -23,6 +23,12 @@ OFFER_COLORS = (
     ("#241f3b", "#c9aeff", "#554276"),
 )
 WIDTH, HEIGHT = 1080, 1350
+PLATFORM_MARKS = {
+    "PS4": ("ps4",),
+    "PS5": ("ps5",),
+    "PS4 / PS5": ("ps4", "ps5"),
+    "PS4 / PS5 (обратная совместимость)": ("ps4",),
+}
 
 
 def load_art(source):
@@ -44,6 +50,28 @@ def fitted_font(draw, label, size, width):
     raise ValueError("Text is too long for the card")
 
 
+def draw_platform_badges(canvas, draw, platform):
+    marks = PLATFORM_MARKS.get(platform)
+    if not marks:
+        font = fitted_font(draw, platform, 32, 250)
+        width = round(draw.textlength(platform, font=font)) + 46
+        draw.rounded_rectangle((1026 - width, 49, 1026, 106), radius=15,
+                               fill=INK, outline="#6f7295", width=2)
+        draw.text((1026 - width / 2, 77), platform, font=font, fill=WHITE, anchor="mm")
+        return
+
+    right = 1026
+    for mark in reversed(marks):
+        with Image.open(HERE / f"{mark}-mark.png") as source:
+            logo = source.convert("RGBA")
+        logo.thumbnail((146, 29), Image.Resampling.LANCZOS)
+        left = right - logo.width - 36
+        draw.rounded_rectangle((left, 49, right, 106), radius=15,
+                               fill=INK, outline="#6f7295", width=2)
+        canvas.paste(logo, (left + 18, 77 - logo.height // 2), logo)
+        right = left - 12
+
+
 def draw_card(art, name, platform, offers, destination, focus_x, title_logo=None):
     art_height = 1040
     crop = ImageOps.fit(art, (WIDTH, art_height), Image.Resampling.LANCZOS, centering=(focus_x, 0.38))
@@ -63,11 +91,7 @@ def draw_card(art, name, platform, offers, destination, focus_x, title_logo=None
     logo = logo.crop(visible_logo)
     logo.thumbnail((245, 54), Image.Resampling.LANCZOS)
     canvas.paste(logo, (54, 77 - logo.height // 2), logo)
-    platform_font = fitted_font(draw, platform, 32, 250)
-    badge_width = round(draw.textlength(platform, font=platform_font)) + 46
-    draw.rounded_rectangle((1026 - badge_width, 49, 1026, 106), radius=15,
-                           fill=INK, outline="#6f7295", width=2)
-    draw.text((1026 - badge_width / 2, 77), platform, font=platform_font, fill=WHITE, anchor="mm")
+    draw_platform_badges(canvas, draw, platform)
 
     if title_logo is None:
         draw.text((WIDTH // 2, 990), name, font=fitted_font(draw, name, 122, 940),
