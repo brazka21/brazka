@@ -1,6 +1,6 @@
 'use strict';
 if (!document.querySelector('.site-nav')) {
-  document.querySelector('.store-header')?.insertAdjacentHTML('afterend', '<nav class="site-nav shell" aria-label="Разделы сайта"><a href="/catalog/">Каталог</a><a href="/#plus">PS Plus</a><a href="/news/">Новости</a></nav>');
+  document.querySelector('.store-header')?.insertAdjacentHTML('afterend', '<nav class="site-nav shell" aria-label="Разделы сайта"><a href="/catalog/">Каталог</a><a href="/#plus">PS Plus</a></nav>');
 }
 
 // Yandex.Metrika — BRAZKA
@@ -70,7 +70,7 @@ if(typeof document!=='undefined'){
   const CART_KEY='brazka-cart-v1';
   let cart=[],cartOpener=null,sharedCartLoaded=false;
   const $=id=>document.getElementById(id);
-  const rootTitle=document.body.classList.contains('home-page')?'BRAZKA — игры PlayStation, новости и PS Plus':'БРАЗКА — каталог игр PlayStation, цены Турции';
+  const rootTitle=document.body.classList.contains('home-page')?'BRAZKA — игры PlayStation и PS Plus':'БРАЗКА — каталог игр PlayStation, цены Турции';
   const planData={essential:{name:'Essential',image:'/assets/ps-essential.png',note:'Онлайн, игры месяца и облачные сохранения.',prices:{1:890,3:2990,12:6990}},extra:{name:'Extra',image:'/assets/ps-extra.png',note:'Каталог игр и все возможности Essential.',prices:{1:1290,3:3890,12:10190}},deluxe:{name:'Deluxe',image:'/assets/ps-deluxe.png',note:'Классика, пробные версии и все возможности Extra.',prices:{1:1390,3:4290,12:11490}}};
   const planPrice=(planId,term,now=Date.now())=>plusPromotionPrice(planId,term,now)??planData[planId].prices[term];
   let plan='essential',months=12;
