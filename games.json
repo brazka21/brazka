@@ -371,7 +371,13 @@
           "releaseDate": "2026-11-18T21:00:00Z"
         },
         {
-          "discounts": {},
+          "discounts": {
+            "turkey": {
+              "endsAt": "2026-11-30T23:59:00Z",
+              "percent": 50,
+              "storeOriginal": 3999
+            }
+          },
           "edition": "Standard Edition",
           "editionId": "standard",
           "editionOrder": 0,
@@ -394,7 +400,7 @@
           "platform": "PS4 / PS5",
           "prices": {
             "india": null,
-            "turkey": 8600
+            "turkey": 4600
           },
           "pricingBasis": {
             "india": {
@@ -419,33 +425,27 @@
             },
             "turkey": {
               "cards": [
-                750,
-                750,
-                2500
+                2000
               ],
               "cardCosts": [
-                1299.0,
-                1299.0,
-                4339.0
+                3393
               ],
               "cardUrls": [
-                "https://plati.market/itm/24-7-auto-playstation-750-try-gift-card/5250543",
-                "https://plati.market/itm/24-7-auto-playstation-750-try-gift-card/5250543",
-                "https://plati.market/itm/24-7-auto-playstation-2500-try-gift-card/5250604"
+                "https://plati.market/itm/24-7-auto-playstation-2000-try-gift-card/5250601"
               ],
-              "cost": 6937.0,
-              "wallet": 4000,
-              "maxDeliveredCodes": 3,
-              "price": 8200,
-              "verifiedAt": "2026-11-05T01:59:25Z",
+              "cost": 3393,
+              "wallet": 2000,
+              "maxDeliveredCodes": 1,
+              "price": 4600,
+              "verifiedAt": "2026-11-29T06:28:11Z",
               "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
-              "publishedPrice": 8600
+              "publishedPrice": 4600
             }
           },
           "release": "Уже в продаже",
           "storePrices": {
             "india": 5999.0,
-            "turkey": 3999.0
+            "turkey": 1999.5
           },
           "storeUrls": {
             "india": "https://store.playstation.com/en-in/product/UP0006-PPSA34015_00-27STANDARDBUNDLE",
@@ -456,12 +456,15 @@
           "verifiedAt": "2026-11-05",
           "storePriceVerifiedAt": {
             "india": "2026-10-12T22:16:14Z",
-            "turkey": "2026-11-05T01:59:25Z"
+            "turkey": "2026-11-29T06:28:11Z"
           },
           "availability": {
             "turkey": "available"
           },
-          "releaseDate": "2026-09-18T04:00:00Z"
+          "releaseDate": "2026-09-18T04:00:00Z",
+          "oldPrices": {
+            "turkey": 8600
+          }
         },
         {
           "discounts": {},
@@ -5727,7 +5730,13 @@
             "india": "available",
             "turkey": "available"
           },
-          "discounts": {},
+          "discounts": {
+            "turkey": {
+              "endsAt": "2026-11-30T23:59:00Z",
+              "percent": 50,
+              "storeOriginal": 2090
+            }
+          },
           "edition": "Standard Edition",
           "editionId": "standard",
           "editionOrder": 0,
@@ -5744,7 +5753,7 @@
           "platform": "PS5",
           "prices": {
             "india": null,
-            "turkey": 5100
+            "turkey": 3400
           },
           "pricingBasis": {
             "india": {
@@ -5770,36 +5779,36 @@
             "turkey": {
               "cards": [
                 250,
-                1000,
-                1000
+                250,
+                750
               ],
               "cardCosts": [
-                429.0,
-                1734.0,
-                1734.0
+                424,
+                424,
+                1299
               ],
               "cardUrls": [
                 "https://plati.market/itm/24-7-auto-playstation-250-try-gift-card/5261862",
-                "https://plati.market/itm/24-7-auto-playstation-1000-try-gift-card/5254478",
-                "https://plati.market/itm/24-7-auto-playstation-1000-try-gift-card/5254478"
+                "https://plati.market/itm/24-7-auto-playstation-250-try-gift-card/5261862",
+                "https://plati.market/itm/24-7-auto-playstation-750-try-gift-card/5250543"
               ],
-              "cost": 3897.0,
-              "wallet": 2250,
+              "cost": 2147,
+              "wallet": 1250,
               "maxDeliveredCodes": 3,
-              "price": 5100,
-              "verifiedAt": "2026-11-05T01:59:25Z",
+              "price": 3400,
+              "verifiedAt": "2026-11-29T06:28:11Z",
               "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
-              "publishedPrice": 5100
+              "publishedPrice": 3400
             }
           },
           "release": "Уже в продаже",
           "storePriceVerifiedAt": {
             "india": "2026-10-12T22:16:14Z",
-            "turkey": "2026-11-05T01:59:25Z"
+            "turkey": "2026-11-29T06:28:11Z"
           },
           "storePrices": {
             "india": 1295.0,
-            "turkey": 2090.0
+            "turkey": 1045
           },
           "storeUrls": {
             "india": "https://store.playstation.com/en-in/product/EP6848-PPSA04998_00-4085881659726287",
@@ -5809,7 +5818,7 @@
           "title": "ARC Raiders — Standard Edition",
           "verifiedAt": "2026-11-05",
           "oldPrices": {
-            "turkey": 5400
+            "turkey": 5100
           },
           "releaseDate": "2025-10-30T10:00:00Z"
         },
@@ -6596,7 +6605,13 @@
           "releaseDate": "2025-12-12T08:00:00Z"
         },
         {
-          "discounts": {},
+          "discounts": {
+            "turkey": {
+              "endsAt": "2026-11-30T23:59:00Z",
+              "percent": 40,
+              "storeOriginal": 3999
+            }
+          },
           "edition": "Standard Edition",
           "editionId": "standard",
           "editionOrder": 0,
@@ -6613,7 +6628,7 @@
           "platform": "PS5",
           "prices": {
             "india": null,
-            "turkey": 8200
+            "turkey": 5500
           },
           "pricingBasis": {
             "india": {
@@ -6641,33 +6656,33 @@
             },
             "turkey": {
               "cards": [
-                750,
-                750,
-                2500
+                250,
+                250,
+                2000
               ],
               "cardCosts": [
-                1299.0,
-                1299.0,
-                4339.0
+                424,
+                424,
+                3393
               ],
               "cardUrls": [
-                "https://plati.market/itm/24-7-auto-playstation-750-try-gift-card/5250543",
-                "https://plati.market/itm/24-7-auto-playstation-750-try-gift-card/5250543",
-                "https://plati.market/itm/24-7-auto-playstation-2500-try-gift-card/5250604"
+                "https://plati.market/itm/24-7-auto-playstation-250-try-gift-card/5261862",
+                "https://plati.market/itm/24-7-auto-playstation-250-try-gift-card/5261862",
+                "https://plati.market/itm/24-7-auto-playstation-2000-try-gift-card/5250601"
               ],
-              "cost": 6937.0,
-              "wallet": 4000,
+              "cost": 4241,
+              "wallet": 2500,
               "maxDeliveredCodes": 3,
-              "price": 8200,
-              "verifiedAt": "2026-11-05T01:59:25Z",
+              "price": 5500,
+              "verifiedAt": "2026-11-29T06:28:11Z",
               "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
-              "publishedPrice": 8200
+              "publishedPrice": 5500
             }
           },
           "release": "Уже в продаже",
           "storePrices": {
             "india": 3499.0,
-            "turkey": 3999.0
+            "turkey": 2399.4
           },
           "storeUrls": {
             "india": "https://store.playstation.com/en-in/product/EP0006-PPSA23566_00-BASEUFC6GAME0000",
@@ -6678,10 +6693,10 @@
           "verifiedAt": "2026-11-05",
           "storePriceVerifiedAt": {
             "india": "2026-10-12T22:16:14Z",
-            "turkey": "2026-11-05T01:59:25Z"
+            "turkey": "2026-11-29T06:28:11Z"
           },
           "oldPrices": {
-            "turkey": 8600
+            "turkey": 8200
           },
           "availability": {
             "turkey": "available"
@@ -11179,5 +11194,5 @@
       "releaseSource": "https://store.playstation.com/en-tr/product/EP4060-PPSA25872_00-T2DNFMAINGAMEPS5"
     }
   },
-  "updated": "2026-11-05T01:59:25Z"
+  "updated": "2026-11-29T06:28:11Z"
 }
