@@ -142,8 +142,7 @@ def main():
     if not 1 <= len(offers) <= 3 or any(price <= 0 for _, price in offers):
         parser.error("Provide one to three verified offers with positive prices")
 
-    caption = "\n".join([f"{name} · {platform}", "",
-                        *(f"{label} — {price:,} ₽".replace(",", " ") for label, price in offers)])
+    caption = f"{name} · {platform}"
     manifest = {"id": args.id, "publishAt": publish_at.isoformat(), "caption": caption}
     draw_card(load_art(args.art or game["image"]), name, platform, offers, args.output, args.focus_x)
     args.output.with_suffix(".json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
