@@ -15,9 +15,13 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 FONT = HERE / "Unbounded-ExtraBold.ttf"
-CREAM = "#fff0d8"
-INK = "#151629"
-ACCENTS = ("#235183", "#8d1849", "#52398c")
+INK = "#101124"
+WHITE = "#f8f5ff"
+OFFER_COLORS = (
+    ("#191f3a", "#88b7ff", "#354c7f"),
+    ("#291b35", "#f6a3cf", "#694161"),
+    ("#241f3b", "#c9aeff", "#554276"),
+)
 WIDTH, HEIGHT = 1080, 1350
 
 
@@ -40,38 +44,52 @@ def fitted_font(draw, label, size, width):
     raise ValueError("Text is too long for the card")
 
 
-def draw_card(art, name, platform, offers, destination, focus_x):
-    art_height = 1085
+def draw_card(art, name, platform, offers, destination, focus_x, title_logo=None):
+    art_height = 1040
     crop = ImageOps.fit(art, (WIDTH, art_height), Image.Resampling.LANCZOS, centering=(focus_x, 0.38))
-    canvas = Image.new("RGB", (WIDTH, HEIGHT), CREAM)
+    canvas = Image.new("RGB", (WIDTH, HEIGHT), INK)
     canvas.paste(crop, (0, 0))
     mask = Image.new("L", (1, art_height))
-    opacity = [int(max(0.65 * max(0, 1 - y / 260), 0.95 * max(0, (y - 510) / 575) ** 1.2) * 255)
-               for y in range(art_height)]
+    opacity = [
+        round(255 * max(0.72 * max(0, 1 - y / 208), max(0, (y - 620) / (art_height - 621)) ** 1.35))
+        for y in range(art_height)
+    ]
     mask.putdata(opacity)
-    canvas.paste("#140e26", (0, 0, WIDTH, art_height), mask.resize((WIDTH, art_height)))
+    canvas.paste(INK, (0, 0, WIDTH, art_height), mask.resize((WIDTH, art_height)))
 
     draw = ImageDraw.Draw(canvas)
     logo = Image.open(ROOT / "assets/brazka-logo.png").convert("RGBA")
     visible_logo = logo.getchannel("A").point(lambda alpha: 255 if alpha > 80 else 0).getbbox()
     logo = logo.crop(visible_logo)
-    logo.thumbnail((250, 76), Image.Resampling.LANCZOS)
-    canvas.paste(logo, (46, 55), logo)
-    draw.text((1034, 76), platform, font=fitted_font(draw, platform, 37, 310), fill=CREAM, anchor="rm")
-    draw.text((46, 1029), name, font=fitted_font(draw, name, 144, 988), fill=CREAM,
-              anchor="ls", stroke_width=1)
+    logo.thumbnail((245, 54), Image.Resampling.LANCZOS)
+    canvas.paste(logo, (54, 77 - logo.height // 2), logo)
+    platform_font = fitted_font(draw, platform, 32, 250)
+    badge_width = round(draw.textlength(platform, font=platform_font)) + 46
+    draw.rounded_rectangle((1026 - badge_width, 49, 1026, 106), radius=15,
+                           fill=INK, outline="#6f7295", width=2)
+    draw.text((1026 - badge_width / 2, 77), platform, font=platform_font, fill=WHITE, anchor="mm")
 
-    cell_width = WIDTH / len(offers)
+    if title_logo is None:
+        draw.text((WIDTH // 2, 990), name, font=fitted_font(draw, name, 122, 940),
+                  fill=WHITE, anchor="ms")
+    else:
+        title_logo.thumbnail((386, 278), Image.Resampling.LANCZOS)
+        canvas.paste(title_logo, ((WIDTH - title_logo.width) // 2, 998 - title_logo.height), title_logo)
+
+    gap = 24
+    card_width = (WIDTH - 108 - gap * (len(offers) - 1)) // len(offers)
     for index, (label, price) in enumerate(offers):
-        left = int(cell_width * index)
-        x = left + 37
-        if index:
-            draw.line((left, art_height + 27, left, HEIGHT - 27), fill="#b7a793", width=2)
-        draw.text((x, 1163), label.upper(), fill=ACCENTS[index],
-                  font=fitted_font(draw, label.upper(), 36, cell_width - 74), anchor="ls")
-        draw.rectangle((x, 1182, x + 63, 1187), fill=ACCENTS[index])
+        left = 54 + index * (card_width + gap)
+        background, accent, border = OFFER_COLORS[index]
+        draw.rounded_rectangle((left, 1044, left + card_width, 1293), radius=26,
+                               fill=background, outline=border, width=2)
+        center = left + card_width / 2
+        label = label.upper()
         amount = f"{price:,}".replace(",", " ") + " ₽"
-        draw.text((x, 1296), amount, fill=INK, font=fitted_font(draw, amount, 85, cell_width - 74), anchor="ls")
+        draw.text((center, 1132), label, fill=accent,
+                  font=fitted_font(draw, label, 34, card_width - 22), anchor="ms")
+        draw.text((center, 1237), amount, fill=WHITE,
+                  font=fitted_font(draw, amount, 76, card_width - 40), anchor="ms")
 
     for quality in (92, 86, 78):
         canvas.save(destination, quality=quality, optimize=True)
@@ -115,6 +133,7 @@ def main():
     parser.add_argument("game", help="Game ID from games.json")
     parser.add_argument("--title", help="Short title for the artwork")
     parser.add_argument("--art", help="Optional approved artwork path or HTTPS URL")
+    parser.add_argument("--title-logo", type=Path, help="Optional local title logo with transparency")
     parser.add_argument("--focus-x", type=float, default=0.5, help="Horizontal crop position from 0 to 1")
     parser.add_argument("--offer", nargs=2, action="append", metavar=("EDITION", "PRICE"),
                         help="Explicit verified offer, repeat once per edition")
@@ -155,7 +174,11 @@ def main():
 
     caption = f"{name} · {platform}"
     manifest = {"id": args.id, "publishAt": publish_at.isoformat(), "caption": caption}
-    draw_card(load_art(args.art or game["image"]), name, platform, offers, args.output, args.focus_x)
+    title_logo = None
+    if args.title_logo:
+        with Image.open(args.title_logo) as image:
+            title_logo = image.convert("RGBA")
+    draw_card(load_art(args.art or game["image"]), name, platform, offers, args.output, args.focus_x, title_logo)
     args.output.with_suffix(".json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if args.upload:
         schedule(manifest, args.output)
