@@ -1,12 +1,8 @@
 name = "brazka-telegram-studio"
 main = "worker.mjs"
 compatibility_date = "2026-11-29"
-workers_dev = false
+workers_dev = true
 preview_urls = false
-
-[[routes]]
-pattern = "brazka.shop/telegram-studio*"
-zone_name = "brazka.shop"
 
 [triggers]
 crons = ["*/10 * * * *"]

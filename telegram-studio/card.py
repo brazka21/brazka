@@ -8,14 +8,13 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 FONT = HERE / "Unbounded-ExtraBold.ttf"
-STUDIO = "https://brazka.shop/telegram-studio"
 CREAM = "#fff0d8"
 INK = "#151629"
 ACCENTS = ("#235183", "#8d1849", "#52398c")
@@ -81,7 +80,18 @@ def draw_card(art, name, platform, offers, destination, focus_x):
     raise ValueError("JPEG exceeds the studio upload limit")
 
 
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def schedule(manifest, image):
+    url = urlparse(os.environ.get("STUDIO_URL", "").strip())
+    if url.scheme != "https" or not re.fullmatch(
+        r"brazka-telegram-studio[.][a-z0-9-]+[.]workers[.]dev", url.netloc
+    ) or url.path.rstrip("/") != "/telegram-studio" or url.query or url.fragment:
+        raise ValueError("Set STUDIO_URL to the Worker URL ending in /telegram-studio/")
+
     key = os.environ.get("STUDIO_EDITOR_KEY")
     if not key or len(key) < 32:
         raise ValueError("Set STUDIO_EDITOR_KEY in the environment before uploading")
@@ -93,9 +103,10 @@ def schedule(manifest, image):
         'Content-Type: image/jpeg\r\n\r\n'.encode(),
         image.read_bytes(), f"\r\n--{boundary}--\r\n".encode(),
     ])
-    request = Request(STUDIO + "/posts", data=body, headers={"Authorization": "Bearer " + key,
+    request = Request(url.geturl().rstrip("/") + "/posts", data=body, headers={
+        "Authorization": "Bearer " + key, "User-Agent": "BRAZKA-Telegram-Studio/1.0",
         "Content-Type": "multipart/form-data; boundary=" + boundary})
-    with urlopen(request, timeout=25) as response:
+    with build_opener(NoRedirect()).open(request, timeout=25) as response:
         print(response.read().decode())
 
 
