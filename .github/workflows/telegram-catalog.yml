@@ -1,0 +1,51 @@
+name: Queue BRAZKA Telegram post
+on:
+  push:
+    branches: [main]
+    paths: ['telegram-studio/requests/*.json']
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: Publication request filename without .json
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'Pillow>=12,<13'
+      - name: Render and queue requests
+        env:
+          BEFORE: ${{ github.event.before }}
+          POST_ID: ${{ inputs.post_id }}
+          STUDIO_URL: https://brazka-telegram-studio.rrddturk.workers.dev/telegram-studio/
+          STUDIO_EDITOR_KEY: ${{ secrets.STUDIO_EDITOR_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$STUDIO_EDITOR_KEY" ]]; then
+            echo "::error::Configure the STUDIO_EDITOR_KEY repository secret."
+            exit 1
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            [[ "$POST_ID" =~ ^[a-z0-9][a-z0-9-]{0,79}$ ]]
+            python telegram-studio/queue_catalog_post.py "telegram-studio/requests/$POST_ID.json" --upload
+          else
+            requests="$(git diff --name-only --diff-filter=A "$BEFORE" "$GITHUB_SHA" -- 'telegram-studio/requests/*.json')"
+            while IFS= read -r request; do
+              if [[ -n "$request" ]]; then
+                python telegram-studio/queue_catalog_post.py "$request" --upload
+              fi
+            done <<< "$requests"
+          fi
