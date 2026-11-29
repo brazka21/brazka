@@ -8168,6 +8168,116 @@
             "turkey": "available"
           },
           "releaseDate": "2020-06-01T21:00:00Z"
+        },
+        {
+          "availability": {
+            "india": "available",
+            "turkey": "available"
+          },
+          "discounts": {
+            "india": {
+              "endsAt": "2026-11-30T23:59:00Z",
+              "percent": 50,
+              "storeOriginal": 4304.0
+            },
+            "turkey": {
+              "endsAt": "2026-11-30T23:59:00Z",
+              "percent": 50,
+              "storeOriginal": 1145.0
+            }
+          },
+          "edition": "Ultimate Edition",
+          "editionId": "ultimate",
+          "editionOrder": 0,
+          "features": [
+            "Полная игра Cyberpunk 2077 для PS5",
+            "Дополнение Phantom Liberty",
+            "Все выпущенные обновления и дополнительный контент",
+            "Русский текст",
+            "Один игрок"
+          ],
+          "gameId": "cyberpunk-2077",
+          "image": "https://image.api.playstation.com/vulcan/ap/rnd/202311/2812/d2a44736cace2e6cb1a8244455e8890b0afb17d663552e7d.png",
+          "imageDimensions": {
+            "height": 1024,
+            "width": 1024
+          },
+          "imageRole": "MASTER",
+          "platform": "PS5",
+          "prices": {
+            "india": 7800,
+            "turkey": 2500
+          },
+          "pricingBasis": {
+            "india": {
+              "cards": [
+                3000,
+                3000
+              ],
+              "cardCosts": [
+                6579.0
+              ],
+              "cardUrls": [
+                "https://plati.market/itm/24-7-auto-playstation-6000-inr-gift-card/5552385"
+              ],
+              "cost": 6579.0,
+              "wallet": 6000,
+              "maxDeliveredCodes": 2,
+              "price": 7800,
+              "verifiedAt": "2026-11-29T14:05:15Z",
+              "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
+              "publishedPrice": 7800,
+              "sourceLot": {
+                "nominal": 6000,
+                "cost": 6579.0,
+                "deliveredCodes": [
+                  3000,
+                  3000
+                ],
+                "url": "https://plati.market/itm/24-7-auto-playstation-6000-inr-gift-card/5552385"
+              }
+            },
+            "turkey": {
+              "cards": [
+                250,
+                250,
+                250
+              ],
+              "cardCosts": [
+                420.0,
+                420.0,
+                420.0
+              ],
+              "cardUrls": [
+                "https://plati.market/itm/24-7-auto-playstation-250-try-gift-card/5261862",
+                "https://plati.market/itm/24-7-auto-playstation-250-try-gift-card/5261862",
+                "https://plati.market/itm/24-7-auto-playstation-250-try-gift-card/5261862"
+              ],
+              "cost": 1260.0,
+              "wallet": 750,
+              "maxDeliveredCodes": 3,
+              "price": 2500,
+              "verifiedAt": "2026-11-29T14:05:15Z",
+              "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
+              "publishedPrice": 2500
+            }
+          },
+          "release": "Уже в продаже",
+          "storePriceVerifiedAt": {
+            "india": "2026-11-29T14:05:15Z",
+            "turkey": "2026-11-29T14:05:15Z"
+          },
+          "storePrices": {
+            "india": 2152.0,
+            "turkey": 572.5
+          },
+          "storeUrls": {
+            "india": "https://store.playstation.com/en-in/product/EP4497-PPSA04027_00-EXPANSION1B00000",
+            "turkey": "https://store.playstation.com/en-tr/product/EP4497-PPSA04027_00-EXPANSION1B00000"
+          },
+          "summary": "Полная игра, дополнение Phantom Liberty и все выпущенные обновления.",
+          "title": "Cyberpunk 2077 — Ultimate Edition",
+          "verifiedAt": "2026-11-29"
         }
       ],
       "id": "sale",
@@ -11192,7 +11302,28 @@
       },
       "releaseVerifiedAt": "2026-11-05T01:59:25Z",
       "releaseSource": "https://store.playstation.com/en-tr/product/EP4060-PPSA25872_00-T2DNFMAINGAMEPS5"
+    },
+    "cyberpunk-2077": {
+      "aliases": [
+        "киберпанк 2077",
+        "cyberpunk 2077",
+        "киберпанк 2077 купить",
+        "cyberpunk 2077 ultimate edition"
+      ],
+      "description": "Открытый мир Найт-Сити: полная версия для PS5 с основной игрой, всеми выпущенными обновлениями и дополнением Phantom Liberty.",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202311/2812/d2a44736cace2e6cb1a8244455e8890b0afb17d663552e7d.png",
+      "imageDimensions": {
+        "height": 1024,
+        "width": 1024
+      },
+      "imageRole": "MASTER",
+      "platform": "PS5",
+      "priority": 48,
+      "release": "Уже в продаже",
+      "title": "Cyberpunk 2077",
+      "releaseVerifiedAt": "2026-11-29T14:05:15Z",
+      "releaseSource": "https://store.playstation.com/en-tr/product/EP4497-PPSA04027_00-EXPANSION1B00000"
     }
   },
-  "updated": "2026-11-29T06:28:11Z"
+  "updated": "2026-11-29T14:05:15Z"
 }
