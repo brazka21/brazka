@@ -2,12 +2,14 @@ name: Queue BRAZKA Telegram post
 on:
   push:
     branches: [main]
-    paths: ['telegram-studio/requests/*.json']
+    paths:
+      - 'telegram-studio/requests/*.json'
+      - '.github/workflows/telegram-catalog.yml'
   workflow_dispatch:
     inputs:
       post_id:
-        description: Publication request filename without .json
-        required: true
+        description: Publication request filename without .json (leave blank to check the connection)
+        required: false
         type: string
 
 permissions:
@@ -38,7 +40,13 @@ jobs:
             echo "::error::Configure the STUDIO_EDITOR_KEY repository secret."
             exit 1
           fi
+          curl --fail --silent --show-error --output /dev/null --max-time 15 \
+            --header "Authorization: Bearer $STUDIO_EDITOR_KEY" "${STUDIO_URL}posts"
+          echo "GitHub Actions authenticated to the Cloudflare publishing queue."
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            if [[ -z "$POST_ID" ]]; then
+              exit 0
+            fi
             [[ "$POST_ID" =~ ^[a-z0-9][a-z0-9-]{0,79}$ ]]
             python telegram-studio/queue_catalog_post.py "telegram-studio/requests/$POST_ID.json" --upload
           else
