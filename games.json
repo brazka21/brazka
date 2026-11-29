@@ -5917,6 +5917,96 @@
             "turkey": 7200
           },
           "releaseDate": "2025-10-30T10:00:00Z"
+        },
+        {
+          "availability": {
+            "india": "available",
+            "turkey": "available"
+          },
+          "discounts": {},
+          "edition": "Definitive Edition",
+          "editionId": "definitive",
+          "editionOrder": 0,
+          "features": [
+            "Полная игра Mafia III: Definitive Edition для PS4 и PS5",
+            "Сюжетные дополнения Faster, Baby!, Stones Unturned и Sign of the Times",
+            "Наборы Family Kick-Back Pack и Judge, Jury & Executioner Weapons Pack",
+            "Русский текст",
+            "60 FPS и технические улучшения на PS5",
+            "Один игрок"
+          ],
+          "gameId": "mafia-3",
+          "image": "https://image.api.playstation.com/vulcan/ap/rnd/202505/1622/b2172f3cb56ff12073ead33f8127867bdc7755a8c4e56522.png",
+          "imageDimensions": {
+            "height": 1024,
+            "width": 1024
+          },
+          "imageRole": "MASTER",
+          "platform": "PS4 / PS5",
+          "prices": {
+            "india": 3400,
+            "turkey": 3400
+          },
+          "pricingBasis": {
+            "india": {
+              "cards": [
+                2000
+              ],
+              "cardCosts": [
+                2148
+              ],
+              "cardUrls": [
+                "https://plati.market/itm/24-7-auto-playstation-2000-inr-gift-card/5265509"
+              ],
+              "cost": 2148,
+              "wallet": 2000,
+              "maxDeliveredCodes": 1,
+              "price": 3400,
+              "verifiedAt": "2026-11-29T22:03:10Z",
+              "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
+              "publishedPrice": 3400
+            },
+            "turkey": {
+              "cards": [
+                250,
+                250,
+                750
+              ],
+              "cardCosts": [
+                420,
+                420,
+                1299
+              ],
+              "cardUrls": [
+                "https://plati.market/itm/24-7-auto-playstation-250-try-gift-card/5261862",
+                "https://plati.market/itm/24-7-auto-playstation-250-try-gift-card/5261862",
+                "https://plati.market/itm/24-7-auto-playstation-750-try-gift-card/5250543"
+              ],
+              "cost": 2139,
+              "wallet": 1250,
+              "maxDeliveredCodes": 3,
+              "price": 3400,
+              "verifiedAt": "2026-11-29T22:03:10Z",
+              "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
+              "publishedPrice": 3400
+            }
+          },
+          "release": "Уже в продаже",
+          "storePriceVerifiedAt": {
+            "india": "2026-11-29T22:03:10Z",
+            "turkey": "2026-11-29T22:03:10Z"
+          },
+          "storePrices": {
+            "india": 1999,
+            "turkey": 1159.0
+          },
+          "storeUrls": {
+            "india": "https://store.playstation.com/en-in/product/EP1001-PPSA36865_00-MAFIA3DEPS500000",
+            "turkey": "https://store.playstation.com/en-tr/product/EP1001-PPSA36865_00-MAFIA3DEPS500000"
+          },
+          "summary": "Полная игра с тремя сюжетными дополнениями и двумя бонусными наборами.",
+          "title": "Mafia III — Definitive Edition",
+          "verifiedAt": "2026-11-29"
         }
       ],
       "id": "new",
@@ -11425,6 +11515,47 @@
       "releaseVerifiedAt": "2026-11-29T14:05:15Z",
       "releaseSource": "https://store.playstation.com/en-tr/product/EP4497-PPSA04027_00-EXPANSION1B00000"
     },
+    "mafia-3": {
+      "aliases": [
+        "mafia 3",
+        "мафия 3",
+        "mafia iii",
+        "mafia 3 купить ps5",
+        "мафия 3 купить ps5"
+      ],
+      "demandEvidence": {
+        "limitation": "Дополнительный сигнал европейского чарта загрузок, не российская поисковая частотность. Доступная подтверждённая статистика покупательских запросов по России не получена.",
+        "metric": "PS5 downloads chart rank, not search volume",
+        "period": "2026-10",
+        "publishedAt": "2026-11-04",
+        "rankEU": 9,
+        "source": "https://blog.playstation.com/2026/11/04/playstation-store-october-2026s-top-downloads/",
+        "verifiedAt": "2026-11-29T22:03:10Z"
+      },
+      "description": "Криминальный экшен в открытом мире Нового Бордо: полная версия с основной игрой, тремя сюжетными дополнениями и бонусными наборами.",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202505/1622/b2172f3cb56ff12073ead33f8127867bdc7755a8c4e56522.png",
+      "imageDimensions": {
+        "height": 1024,
+        "width": 1024
+      },
+      "imageRole": "MASTER",
+      "multiplayer": {
+        "label": "1 игрок · без сетевого режима",
+        "local": false,
+        "note": "Сюжетная игра для одного игрока. Подтверждён русский текст; русская озвучка отсутствует.",
+        "online": false,
+        "source": "https://store.playstation.com/en-tr/product/EP1001-PPSA36865_00-MAFIA3DEPS500000",
+        "split": false,
+        "verifiedAt": "2026-11-29T22:03:10Z"
+      },
+      "platform": "PS4 / PS5",
+      "priority": 50,
+      "release": "Уже в продаже",
+      "releaseDate": "2026-10-08T17:00:00Z",
+      "title": "Mafia III",
+      "releaseVerifiedAt": "2026-11-29T22:03:10Z",
+      "releaseSource": "https://store.playstation.com/en-tr/product/EP1001-PPSA36865_00-MAFIA3DEPS500000"
+    },
     "the-witcher-3": {
       "aliases": [
         "ведьмак 3",
@@ -11465,5 +11596,5 @@
       "releaseSource": "https://store.playstation.com/en-tr/product/EP4497-PPSA04021_00-0000000000GOTY11"
     }
   },
-  "updated": "2026-11-29T18:03:32Z"
+  "updated": "2026-11-29T22:03:10Z"
 }
