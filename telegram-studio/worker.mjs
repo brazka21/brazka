@@ -5,7 +5,7 @@ const NO_CACHE = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofoll
   'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' };
 const MAX_IMAGE = 900_000;
 const CONTACT_KEYBOARD = { inline_keyboard: [[{
-  text: 'Написать в Telegram', url: 'https://t.me/m/LyEKjl0bODFi'
+  text: 'Написать в Telegram', url: 'https://t.me/razim954'
 }]] };
 const escapeHtml = value => String(value).replace(/[&<>"']/g, character =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
