@@ -157,12 +157,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("game", help="Game ID from games.json")
     parser.add_argument("--title", help="Short title for the artwork")
-    parser.add_argument("--text", default=DEFAULT_POST_TEXT, help="Short Telegram copy below the title")
+    parser.add_argument("--text", help="Optional short introduction below the title")
     parser.add_argument("--art", help="Optional approved artwork path or HTTPS URL")
     parser.add_argument("--title-logo", type=Path, help="Optional local title logo with transparency")
     parser.add_argument("--focus-x", type=float, default=0.5, help="Horizontal crop position from 0 to 1")
     parser.add_argument("--offer", nargs=2, action="append", metavar=("EDITION", "PRICE"),
                         help="Explicit verified offer, repeat once per edition")
+    parser.add_argument("--edition-detail", nargs=2, action="append", metavar=("EDITION", "DETAIL"),
+                        help="Verified contents for an edition shown on the card")
     parser.add_argument("--when", required=True, help="Publication timestamp including UTC offset")
     parser.add_argument("--id", required=True, help="Unique slug for this publication")
     parser.add_argument("--output", type=Path, required=True, help="Output JPEG path")
@@ -198,8 +200,20 @@ def main():
     if not 1 <= len(offers) <= 3 or any(price <= 0 for _, price in offers):
         parser.error("Provide one to three verified offers with positive prices")
 
-    post_text = args.text.strip() or DEFAULT_POST_TEXT
-    caption = f"{name} · {platform}\n\n{post_text}"
+    sections = [f"{name} · {platform}"]
+    intro = (args.text or "").strip()
+    if intro:
+        sections.append(intro)
+    if args.edition_detail:
+        details = {label.casefold(): detail.strip() for label, detail in args.edition_detail}
+        if len(details) != len(args.edition_detail) or set(details) != {label.casefold() for label, _ in offers}:
+            parser.error("Provide one --edition-detail for each edition shown on the card")
+        if not all(details.values()):
+            parser.error("Edition details must not be empty")
+        sections.append("\n".join(f"{label} — {details[label.casefold()]}" for label, _ in offers))
+    elif not intro:
+        sections.append(DEFAULT_POST_TEXT)
+    caption = "\n\n".join(sections)
     if len(caption.encode("utf-16-le")) // 2 > 1024:
         parser.error("Telegram caption must fit within 1024 characters")
     manifest = {"id": args.id, "publishAt": publish_at.isoformat(), "caption": caption}
