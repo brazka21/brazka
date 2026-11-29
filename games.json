@@ -8278,6 +8278,107 @@
           "summary": "Полная игра, дополнение Phantom Liberty и все выпущенные обновления.",
           "title": "Cyberpunk 2077 — Ultimate Edition",
           "verifiedAt": "2026-11-29"
+        },
+        {
+          "availability": {
+            "india": "available",
+            "turkey": "available"
+          },
+          "discounts": {
+            "india": {
+              "endsAt": "2026-11-30T23:59:00Z",
+              "percent": 60,
+              "storeOriginal": 2999.0
+            },
+            "turkey": {
+              "endsAt": "2026-11-30T23:59:00Z",
+              "percent": 60,
+              "storeOriginal": 2149.0
+            }
+          },
+          "edition": "Remastered",
+          "editionId": "remastered",
+          "editionOrder": 0,
+          "features": [
+            "Полная игра The Witcher 3: Wild Hunt для PS4 и PS5",
+            "Дополнение Hearts of Stone",
+            "Дополнение Blood and Wine",
+            "Обновлённые графика, игровой процесс и боевая система",
+            "Русская озвучка и текст",
+            "Один игрок"
+          ],
+          "gameId": "the-witcher-3",
+          "image": "https://image.api.playstation.com/vulcan/ap/rnd/202610/2811/b90d784e5209849626de940fb3ce896b8a42f436ea4efda6.png",
+          "imageDimensions": {
+            "height": 1024,
+            "width": 1024
+          },
+          "imageRole": "MASTER",
+          "platform": "PS4 / PS5",
+          "prices": {
+            "india": 3400,
+            "turkey": 3000
+          },
+          "pricingBasis": {
+            "india": {
+              "cards": [
+                2000
+              ],
+              "cardCosts": [
+                2148.0
+              ],
+              "cardUrls": [
+                "https://plati.market/itm/24-7-auto-playstation-2000-inr-gift-card/5265509"
+              ],
+              "cost": 2148.0,
+              "wallet": 2000,
+              "maxDeliveredCodes": 1,
+              "price": 3400,
+              "verifiedAt": "2026-11-29T18:03:32Z",
+              "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
+              "publishedPrice": 3400
+            },
+            "turkey": {
+              "cards": [
+                250,
+                250,
+                500
+              ],
+              "cardCosts": [
+                420.0,
+                420.0,
+                870.0
+              ],
+              "cardUrls": [
+                "https://plati.market/itm/24-7-auto-playstation-250-try-gift-card/5261862",
+                "https://plati.market/itm/24-7-auto-playstation-250-try-gift-card/5261862",
+                "https://plati.market/itm/24-7-auto-playstation-500-try-gift-card/5250439"
+              ],
+              "cost": 1710.0,
+              "wallet": 1000,
+              "maxDeliveredCodes": 3,
+              "price": 3000,
+              "verifiedAt": "2026-11-29T18:03:32Z",
+              "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
+              "publishedPrice": 3000
+            }
+          },
+          "release": "Уже в продаже",
+          "storePriceVerifiedAt": {
+            "india": "2026-11-29T18:03:32Z",
+            "turkey": "2026-11-29T18:03:32Z"
+          },
+          "storePrices": {
+            "india": 1199.0,
+            "turkey": 859.6
+          },
+          "storeUrls": {
+            "india": "https://store.playstation.com/en-in/product/EP4497-PPSA04021_00-0000000000GOTY11",
+            "turkey": "https://store.playstation.com/en-tr/product/EP4497-PPSA04021_00-0000000000GOTY11"
+          },
+          "summary": "Полная обновлённая версия игры с дополнениями Hearts of Stone и Blood and Wine.",
+          "title": "The Witcher 3: Wild Hunt — Remastered",
+          "verifiedAt": "2026-11-29"
         }
       ],
       "id": "sale",
@@ -11323,7 +11424,46 @@
       "title": "Cyberpunk 2077",
       "releaseVerifiedAt": "2026-11-29T14:05:15Z",
       "releaseSource": "https://store.playstation.com/en-tr/product/EP4497-PPSA04027_00-EXPANSION1B00000"
+    },
+    "the-witcher-3": {
+      "aliases": [
+        "ведьмак 3",
+        "ведьмак 3 купить ps5",
+        "the witcher 3",
+        "witcher 3 remastered"
+      ],
+      "demandEvidence": {
+        "limitation": "Дополнительный сигнал европейского чарта загрузок, не российская поисковая частотность. Доступная подтверждённая статистика покупательских запросов по России не получена.",
+        "metric": "PS5 downloads chart rank, not search volume",
+        "period": "2026-10",
+        "publishedAt": "2026-11-04",
+        "rankEU": 12,
+        "source": "https://blog.playstation.com/2026/11/04/playstation-store-october-2026s-top-downloads/",
+        "verifiedAt": "2026-11-29T18:03:32Z"
+      },
+      "description": "Обновлённая полная версия ролевой игры о Геральте из Ривии с дополнениями Hearts of Stone и Blood and Wine.",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202610/2811/b90d784e5209849626de940fb3ce896b8a42f436ea4efda6.png",
+      "imageDimensions": {
+        "height": 1024,
+        "width": 1024
+      },
+      "imageRole": "MASTER",
+      "multiplayer": {
+        "label": "1 игрок · без сетевого режима",
+        "local": false,
+        "note": "Сюжетная игра для одного игрока. Подтверждены русская озвучка и русский текст в версиях PS4 и PS5.",
+        "online": false,
+        "source": "https://store.playstation.com/en-tr/product/EP4497-PPSA04021_00-0000000000GOTY11",
+        "split": false,
+        "verifiedAt": "2026-11-29T18:03:32Z"
+      },
+      "platform": "PS4 / PS5",
+      "priority": 49,
+      "release": "Уже в продаже",
+      "title": "The Witcher 3: Wild Hunt",
+      "releaseVerifiedAt": "2026-11-29T18:03:32Z",
+      "releaseSource": "https://store.playstation.com/en-tr/product/EP4497-PPSA04021_00-0000000000GOTY11"
     }
   },
-  "updated": "2026-11-29T14:05:15Z"
+  "updated": "2026-11-29T18:03:32Z"
 }
