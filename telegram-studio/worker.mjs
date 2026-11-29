@@ -125,10 +125,28 @@ export class EditorialQueue extends DurableObject {
     return this.sql.exec('SELECT id, caption, publish_at, state, telegram_id FROM posts ORDER BY publish_at DESC LIMIT 50').toArray();
   }
 
-  add(post, image) {
-    return Boolean(this.sql.exec(`INSERT OR IGNORE INTO posts (id, caption, buttons, publish_at, image)
+  async add(post, image) {
+    const [inserted] = this.sql.exec(`INSERT OR IGNORE INTO posts (id, caption, buttons, publish_at, image)
       VALUES (?, ?, ?, ?, ?) RETURNING id`, post.id, post.caption,
-      JSON.stringify(CONTACT_KEYBOARD.inline_keyboard.flat()), Date.parse(post.publishAt), image).toArray().length);
+      JSON.stringify(CONTACT_KEYBOARD.inline_keyboard.flat()), Date.parse(post.publishAt), image).toArray();
+    if (inserted) await this.armNext();
+    return Boolean(inserted);
+  }
+
+  async armNext() {
+    if (!this.env.TELEGRAM_BOT_TOKEN || !this.env.TELEGRAM_CHANNEL) return;
+    const [next] = this.sql.exec("SELECT MIN(publish_at) AS due FROM posts WHERE state = 'queued'").toArray();
+    if (next.due !== null) {
+      const [sending] = this.sql.exec("SELECT 1 AS active FROM posts WHERE state = 'sending' LIMIT 1").toArray();
+      const earliest = Date.now() + (sending ? 20_000 : 1000);
+      await this.ctx.storage.setAlarm(Math.max(earliest, next.due));
+    }
+  }
+
+  async alarm() {
+    if (!this.env.TELEGRAM_BOT_TOKEN || !this.env.TELEGRAM_CHANNEL) return;
+    await this.publish();
+    await this.armNext();
   }
 
   image(id) {
