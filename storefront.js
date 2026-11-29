@@ -12,7 +12,7 @@ if (!document.querySelector('.site-nav')) {
 })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=112697107','ym');
 ym(112697107,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
 
-const CONTACT_URL = 'https://t.me/m/LyEKjl0bODFi';
+const CONTACT_URL = 'https://t.me/razim954';
 const REGIONS = ['turkey'];
 const REGION_LABELS = {turkey:'🇹🇷 Турция'};
 const plusAnnualPromotion = {
@@ -308,7 +308,7 @@ if(typeof document!=='undefined'){
   window.__brazkaOrderFormLoaded = true;
 
   const ENDPOINT = 'https://brazka-orders.rrddturk.workers.dev/order';
-  const DIRECT_TELEGRAM = 'https://t.me/m/LyEKjl0bODFi';
+  const DIRECT_TELEGRAM = 'https://t.me/razim954';
   const STORAGE_KEY = 'brazka-attribution';
   const PLUS_PRICES = {
     essential: { name: 'Essential', prices: { 1: 1090, 3: 2990, 12: 7900 } },

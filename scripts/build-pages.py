@@ -99,7 +99,7 @@ for g in games.values():
  offers=[]
  for e in g['editions']:
   region_prices=''.join(f'<div class="tile-region"><span>{label}</span><strong>{money(current_price(e,r))}</strong></div>' for r,label in REGIONS.items())
-  details+=f'<section class="coop-info server-edition"><h3>{esc(e["edition"])}</h3><div class="tile-regions" aria-label="Цены по регионам">{region_prices}</div><ul>'+''.join('<li>'+esc(f)+'</li>' for f in e.get('features',[]))+'</ul><a class="button primary" href="https://t.me/m/LyEKjl0bODFi">Выбрать и заказать</a></section>'
+  details+=f'<section class="coop-info server-edition"><h3>{esc(e["edition"])}</h3><div class="tile-regions" aria-label="Цены по регионам">{region_prices}</div><ul>'+''.join('<li>'+esc(f)+'</li>' for f in e.get('features',[]))+'</ul><a class="button primary" href="https://t.me/razim954">Выбрать и заказать</a></section>'
   for region,label in REGIONS.items():
    price=current_price(e,region)
    if not price:continue
