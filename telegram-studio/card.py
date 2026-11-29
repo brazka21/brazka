@@ -23,6 +23,7 @@ OFFER_COLORS = (
     ("#241f3b", "#c9aeff", "#554276"),
 )
 WIDTH, HEIGHT = 1080, 1350
+DEFAULT_POST_TEXT = "Помогу выбрать издание и оформить покупку."
 PLATFORM_MARKS = {
     "PS4": ("ps4",),
     "PS5": ("ps5",),
@@ -156,6 +157,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("game", help="Game ID from games.json")
     parser.add_argument("--title", help="Short title for the artwork")
+    parser.add_argument("--text", default=DEFAULT_POST_TEXT, help="Short Telegram copy below the title")
     parser.add_argument("--art", help="Optional approved artwork path or HTTPS URL")
     parser.add_argument("--title-logo", type=Path, help="Optional local title logo with transparency")
     parser.add_argument("--focus-x", type=float, default=0.5, help="Horizontal crop position from 0 to 1")
@@ -196,7 +198,10 @@ def main():
     if not 1 <= len(offers) <= 3 or any(price <= 0 for _, price in offers):
         parser.error("Provide one to three verified offers with positive prices")
 
-    caption = f"{name} · {platform}"
+    post_text = args.text.strip() or DEFAULT_POST_TEXT
+    caption = f"{name} · {platform}\n\n{post_text}"
+    if len(caption.encode("utf-16-le")) // 2 > 1024:
+        parser.error("Telegram caption must fit within 1024 characters")
     manifest = {"id": args.id, "publishAt": publish_at.isoformat(), "caption": caption}
     title_logo = None
     if args.title_logo:
