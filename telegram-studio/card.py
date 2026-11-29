@@ -1,0 +1,160 @@
+"""Render a BRAZKA Telegram card and optionally schedule it in the private studio."""
+import argparse
+import io
+import json
+import os
+import re
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urlparse
+from urllib.request import Request, urlopen
+
+from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+FONT = HERE / "Unbounded-ExtraBold.ttf"
+STUDIO = "https://brazka.shop/telegram-studio"
+CREAM = "#fff0d8"
+INK = "#151629"
+ACCENTS = ("#235183", "#8d1849", "#52398c")
+WIDTH, HEIGHT = 1080, 1350
+
+
+def load_art(source):
+    if urlparse(source).scheme == "https":
+        with urlopen(source, timeout=15) as response:
+            return Image.open(io.BytesIO(response.read(20_000_001))).convert("RGB")
+    path = Path(source)
+    if source.startswith("/assets/"):
+        path = ROOT / source.lstrip("/")
+    return Image.open(path).convert("RGB")
+
+
+def fitted_font(draw, label, size, width):
+    while size >= 18:
+        font = ImageFont.truetype(FONT, size)
+        if draw.textlength(label, font=font) <= width:
+            return font
+        size -= 2
+    raise ValueError("Text is too long for the card")
+
+
+def draw_card(art, name, platform, offers, destination, focus_x):
+    art_height = 1085
+    crop = ImageOps.fit(art, (WIDTH, art_height), Image.Resampling.LANCZOS, centering=(focus_x, 0.38))
+    canvas = Image.new("RGB", (WIDTH, HEIGHT), CREAM)
+    canvas.paste(crop, (0, 0))
+    mask = Image.new("L", (1, art_height))
+    opacity = [int(max(0.65 * max(0, 1 - y / 260), 0.95 * max(0, (y - 510) / 575) ** 1.2) * 255)
+               for y in range(art_height)]
+    mask.putdata(opacity)
+    canvas.paste("#140e26", (0, 0, WIDTH, art_height), mask.resize((WIDTH, art_height)))
+
+    draw = ImageDraw.Draw(canvas)
+    logo = Image.open(ROOT / "assets/brazka-logo.png").convert("RGBA")
+    visible_logo = logo.getchannel("A").point(lambda alpha: 255 if alpha > 80 else 0).getbbox()
+    logo = logo.crop(visible_logo)
+    logo.thumbnail((250, 76), Image.Resampling.LANCZOS)
+    canvas.paste(logo, (46, 55), logo)
+    draw.text((1034, 76), platform, font=fitted_font(draw, platform, 37, 310), fill=CREAM, anchor="rm")
+    draw.text((46, 1029), name, font=fitted_font(draw, name, 144, 988), fill=CREAM,
+              anchor="ls", stroke_width=1)
+
+    cell_width = WIDTH / len(offers)
+    for index, (label, price, _) in enumerate(offers):
+        left = int(cell_width * index)
+        x = left + 37
+        if index:
+            draw.line((left, art_height + 27, left, HEIGHT - 27), fill="#b7a793", width=2)
+        draw.text((x, 1163), label.upper(), fill=ACCENTS[index],
+                  font=fitted_font(draw, label.upper(), 36, cell_width - 74), anchor="ls")
+        draw.rectangle((x, 1182, x + 63, 1187), fill=ACCENTS[index])
+        amount = f"{price:,}".replace(",", " ") + " ₽"
+        draw.text((x, 1296), amount, fill=INK, font=fitted_font(draw, amount, 85, cell_width - 74), anchor="ls")
+
+    for quality in (92, 86, 78):
+        canvas.save(destination, quality=quality, optimize=True)
+        if destination.stat().st_size <= 900_000:
+            return
+    raise ValueError("JPEG exceeds the studio upload limit")
+
+
+def schedule(manifest, image):
+    key = os.environ.get("STUDIO_EDITOR_KEY")
+    if not key or len(key) < 32:
+        raise ValueError("Set STUDIO_EDITOR_KEY in the environment before uploading")
+    boundary = uuid.uuid4().hex
+    body = b"".join([
+        f'--{boundary}\r\nContent-Disposition: form-data; name="post"\r\n\r\n'.encode(),
+        json.dumps(manifest, ensure_ascii=False).encode(), b"\r\n",
+        f'--{boundary}\r\nContent-Disposition: form-data; name="image"; filename="card.jpg"\r\n'
+        'Content-Type: image/jpeg\r\n\r\n'.encode(),
+        image.read_bytes(), f"\r\n--{boundary}--\r\n".encode(),
+    ])
+    request = Request(STUDIO + "/posts", data=body, headers={"Authorization": "Bearer " + key,
+        "Content-Type": "multipart/form-data; boundary=" + boundary})
+    with urlopen(request, timeout=25) as response:
+        print(response.read().decode())
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("game", help="Game ID from games.json")
+    parser.add_argument("--title", help="Short title for the artwork")
+    parser.add_argument("--art", help="Optional approved artwork path or HTTPS URL")
+    parser.add_argument("--focus-x", type=float, default=0.5, help="Horizontal crop position from 0 to 1")
+    parser.add_argument("--offer", nargs=3, action="append", metavar=("EDITION", "PRICE", "URL"),
+                        help="Explicit verified offer, repeat once per edition")
+    parser.add_argument("--when", required=True, help="Publication timestamp including UTC offset")
+    parser.add_argument("--id", required=True, help="Unique slug for this publication")
+    parser.add_argument("--output", type=Path, required=True, help="Output JPEG path")
+    parser.add_argument("--upload", action="store_true", help="Add the rendered card to the private queue")
+    args = parser.parse_args()
+    if not 0 <= args.focus_x <= 1:
+        parser.error("--focus-x must be between 0 and 1")
+    publish_at = datetime.fromisoformat(args.when)
+    if publish_at.utcoffset() is None:
+        parser.error("--when must include a UTC offset")
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", args.id):
+        parser.error("--id must be a lowercase slug, at most 80 characters")
+
+    catalog = json.loads((ROOT / "games.json").read_text())
+    game = catalog["titles"][args.game]
+    name = args.title or game["title"]
+    platform = game.get("platform", "PlayStation")
+    link = "https://brazka.shop/games/" + args.game + "/"
+    if args.offer:
+        offers = [(label, int(price), url) for label, price, url in args.offer]
+    else:
+        offers = []
+        for group in catalog["groups"]:
+            for edition in group["games"]:
+                if edition["gameId"] != args.game or edition.get("availability", {}).get("turkey") == "unavailable":
+                    continue
+                price = edition.get("prices", {}).get("turkey")
+                expires = edition.get("discounts", {}).get("turkey", {}).get("endsAt")
+                if type(price) is int and price > 0 and (
+                    not expires or datetime.fromisoformat(expires) > max(publish_at, datetime.now(timezone.utc))
+                ):
+                    label = edition.get("editionLabel") or edition["editionId"].replace("-", " ").title()
+                    offers.append((label, price, link))
+    if not 1 <= len(offers) <= 3 or any(price <= 0 for _, price, _ in offers):
+        parser.error("Provide one to three verified offers with positive prices")
+
+    caption = "\n".join([f"{name} · {platform}", "",
+                        *(f"{label} — {price:,} ₽".replace(",", " ") for label, price, _ in offers)])
+    buttons = [{"text": label + " на Фарпосте", "url": url} for label, _, url in offers
+               if urlparse(url).hostname in {"farpost.ru", "www.farpost.ru"}]
+    if not buttons or any(url == link for _, _, url in offers):
+        buttons.append({"text": "Смотреть игру", "url": link})
+    manifest = {"id": args.id, "publishAt": publish_at.isoformat(), "caption": caption, "buttons": buttons}
+    draw_card(load_art(args.art or game["image"]), name, platform, offers, args.output, args.focus_x)
+    args.output.with_suffix(".json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    if args.upload:
+        schedule(manifest, args.output)
+
+
+if __name__ == "__main__":
+    main()

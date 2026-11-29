@@ -1,0 +1,19 @@
+name = "brazka-telegram-studio"
+main = "worker.mjs"
+compatibility_date = "2026-11-29"
+workers_dev = false
+preview_urls = false
+
+[[routes]]
+pattern = "brazka.shop/telegram-studio*"
+zone_name = "brazka.shop"
+
+[triggers]
+crons = ["*/10 * * * *"]
+
+[durable_objects]
+bindings = [{ name = "QUEUE", class_name = "EditorialQueue" }]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["EditorialQueue"]
