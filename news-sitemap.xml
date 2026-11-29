@@ -1,6 +1,17 @@
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://brazka.shop/news/eminence-in-shadow-phantom-echoes-ps5-may-2027/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>BRAZKA</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-29T10:58:29+10:00</news:publication_date>
+      <news:title>Phantom Echoes выйдет на PS5 13 мая: четыре героини и более 50 улучшений</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://brazka.shop/news/phantom-blade-zero-patch-10304629-camera-quest-fixes/</loc>
     <news:news>
       <news:publication>
@@ -31,17 +42,6 @@
       </news:publication>
       <news:publication_date>2026-11-27T19:07:32+10:00</news:publication_date>
       <news:title>Arkheron стартует на PS5 с бесплатными выходными — доступ можно продлить до 6 декабря</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://brazka.shop/news/infinity-nikki-3-0-ps5-cities-muskets-magic/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>BRAZKA</news:name>
-        <news:language>ru</news:language>
-      </news:publication>
-      <news:publication_date>2026-11-27T10:58:01+10:00</news:publication_date>
-      <news:title>Infinity Nikki 3.0 вышла на PS5: два города, мушкеты, магия и алхимия</news:title>
     </news:news>
   </url>
 </urlset>

@@ -1,5 +1,62 @@
 [
   {
+    "slug": "eminence-in-shadow-phantom-echoes-ps5-may-2027",
+    "title": "Phantom Echoes выйдет на PS5 13 мая: четыре героини и более 50 улучшений",
+    "category": "Игры",
+    "published": "2026-11-29T10:58:29+10:00",
+    "sourceDate": "28 ноября 2026",
+    "description": "The Eminence in Shadow: Phantom Echoes — роглайт-экшен по «Восхождению в тени» — получила дату релиза. Западное издание NIS America выйдет 13 мая 2027 года; японское издание Aiming — 14 мая. Игра появится на PS5, Nintendo Switch 2 и ПК.",
+    "image": "https://i.ytimg.com/vi/dKYMMUQgzjU/maxresdefault.jpg",
+    "imageAlt": "Официальная обложка трейлера Phantom Echoes с датой западного релиза 13 мая 2027 · © Daisuke Aizawa, KADOKAWA/Shadow Garden; © Phantom Echoes Project",
+    "source": "https://aiming-inc.com/wp-content/uploads/kagepe_261128.pdf",
+    "sourceName": "Aiming — официальный пресс-релиз от 28 ноября",
+    "product": "catalog",
+    "sections": [
+      {
+        "heading": "Четыре героини с разными стилями боя",
+        "paragraphs": [
+          "Первая консольная игра по серии предложит Альфу, Дельту, Эпсилон и Дзету. У каждой — собственный подход к сражениям."
+        ],
+        "items": [
+          "Альфа сочетает обычные атаки и навыки, поддерживая баланс нападения и защиты.",
+          "Дельта усиливается, когда уклоняется и продолжает атаковать.",
+          "Эпсилон делает ставку на навыки и дальний бой.",
+          "Дзета переключается между кинжалом и кольцевым клинком."
+        ],
+        "images": [
+          {
+            "src": "https://store.nisamerica.com/cdn/shop/files/game_note_2.jpg?v=1795196122&width=1845",
+            "alt": "Боевая сцена Phantom Echoes с магическими атаками",
+            "caption": "Скриншот из официальной подборки NIS America. © Daisuke Aizawa, KADOKAWA/Shadow Garden; © Phantom Echoes Project"
+          }
+        ]
+      },
+      {
+        "heading": "Улучшения внутри забега и постоянное развитие",
+        "paragraphs": [
+          "Предметы с врагов и из сундуков усиливают навыки и пассивные способности. Более 50 вариантов персональных усилений комбинируются с общим для героинь снаряжением."
+        ],
+        "callout": {
+          "title": "Прогресс сохраняется между попытками",
+          "text": "Очки исследования позволяют навсегда повышать способности. После победы или поражения можно развивать мастерство персонажа и тратить очки в деревьях навыков."
+        },
+        "images": [
+          {
+            "src": "https://store.nisamerica.com/cdn/shop/files/game_note_3.jpg?v=1795196122&width=1845",
+            "alt": "Экран выбора усилений в Phantom Echoes",
+            "caption": "Выбор усиления на официальном скриншоте NIS America. © Daisuke Aizawa, KADOKAWA/Shadow Garden; © Phantom Echoes Project"
+          }
+        ]
+      },
+      {
+        "heading": "Отдельная история под надзором автора",
+        "paragraphs": [
+          "Оригинальный сюжет связан с полнометражным аниме Lost Echoes и создаётся под полным надзором Дайсукэ Аидзавы. Помимо основной истории заявлены Hard Mode, Time Attack и Survival."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "phantom-blade-zero-patch-10304629-camera-quest-fixes",
     "title": "Phantom Blade Zero: патч на 7 ГБ улучшит камеру и вернёт пропавшие предметы",
     "category": "Игры",
