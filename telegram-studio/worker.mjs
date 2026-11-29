@@ -4,6 +4,9 @@ const ROOT = '/telegram-studio';
 const NO_CACHE = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow',
   'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' };
 const MAX_IMAGE = 900_000;
+const CONTACT_KEYBOARD = { inline_keyboard: [[{
+  text: 'Написать в Telegram', url: 'https://t.me/m/LyEKjl0bODFi'
+}]] };
 const escapeHtml = value => String(value).replace(/[&<>"']/g, character =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 
@@ -33,24 +36,11 @@ async function authorized(request, secret) {
   return a.reduce((difference, byte, index) => difference | (byte ^ b[index]), 0) === 0;
 }
 
-function validButton(button) {
-  if (typeof button?.text !== 'string' || !button.text.trim() || button.text.length > 48) return false;
-  try {
-    const url = new URL(button.url);
-    return url.protocol === 'https:' && !url.username && !url.password &&
-      ['brazka.shop', 'www.farpost.ru', 'farpost.ru'].includes(url.host);
-  } catch {
-    return false;
-  }
-}
-
 function validPost(post) {
   return /^[a-z0-9][a-z0-9-]{0,79}$/.test(post?.id ?? '') &&
     typeof post.caption === 'string' && post.caption.trim() && post.caption.length <= 1024 &&
     typeof post.publishAt === 'string' && Number.isFinite(Date.parse(post.publishAt)) &&
-    /(?:Z|[+-]\d\d:\d\d)$/.test(post.publishAt) &&
-    Array.isArray(post.buttons) && post.buttons.length > 0 &&
-    post.buttons.length <= 3 && post.buttons.every(validButton);
+    /(?:Z|[+-]\d\d:\d\d)$/.test(post.publishAt);
 }
 
 export default {
@@ -138,7 +128,7 @@ export class EditorialQueue extends DurableObject {
   add(post, image) {
     return Boolean(this.sql.exec(`INSERT OR IGNORE INTO posts (id, caption, buttons, publish_at, image)
       VALUES (?, ?, ?, ?, ?) RETURNING id`, post.id, post.caption,
-      JSON.stringify(post.buttons), Date.parse(post.publishAt), image).toArray().length);
+      JSON.stringify(CONTACT_KEYBOARD.inline_keyboard.flat()), Date.parse(post.publishAt), image).toArray().length);
   }
 
   image(id) {
@@ -157,7 +147,7 @@ export class EditorialQueue extends DurableObject {
     const [post] = this.sql.exec(`UPDATE posts SET state = 'sending', started_at = ?
       WHERE id = (SELECT id FROM posts WHERE state = 'queued' AND publish_at <= ? ORDER BY publish_at, id LIMIT 1)
       AND NOT EXISTS (SELECT 1 FROM posts WHERE state = 'sending')
-      RETURNING id, caption, buttons, image`, now, now).toArray();
+      RETURNING id, caption, image`, now, now).toArray();
     if (!post) return;
     let state = 'uncertain';
     let messageId = null;
@@ -166,7 +156,7 @@ export class EditorialQueue extends DurableObject {
       data.set('chat_id', this.env.TELEGRAM_CHANNEL);
       data.set('caption', post.caption);
       data.set('photo', new Blob([post.image], { type: 'image/jpeg' }), 'brazka.jpg');
-      data.set('reply_markup', JSON.stringify({ inline_keyboard: JSON.parse(post.buttons).map(button => [button]) }));
+      data.set('reply_markup', JSON.stringify(CONTACT_KEYBOARD));
       const response = await fetch('https://api.telegram.org/bot' + this.env.TELEGRAM_BOT_TOKEN + '/sendPhoto',
         { method: 'POST', body: data, signal: AbortSignal.timeout(15_000) });
       const result = await response.json();

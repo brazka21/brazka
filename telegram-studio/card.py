@@ -63,7 +63,7 @@ def draw_card(art, name, platform, offers, destination, focus_x):
               anchor="ls", stroke_width=1)
 
     cell_width = WIDTH / len(offers)
-    for index, (label, price, _) in enumerate(offers):
+    for index, (label, price) in enumerate(offers):
         left = int(cell_width * index)
         x = left + 37
         if index:
@@ -105,7 +105,7 @@ def main():
     parser.add_argument("--title", help="Short title for the artwork")
     parser.add_argument("--art", help="Optional approved artwork path or HTTPS URL")
     parser.add_argument("--focus-x", type=float, default=0.5, help="Horizontal crop position from 0 to 1")
-    parser.add_argument("--offer", nargs=3, action="append", metavar=("EDITION", "PRICE", "URL"),
+    parser.add_argument("--offer", nargs=2, action="append", metavar=("EDITION", "PRICE"),
                         help="Explicit verified offer, repeat once per edition")
     parser.add_argument("--when", required=True, help="Publication timestamp including UTC offset")
     parser.add_argument("--id", required=True, help="Unique slug for this publication")
@@ -124,9 +124,8 @@ def main():
     game = catalog["titles"][args.game]
     name = args.title or game["title"]
     platform = game.get("platform", "PlayStation")
-    link = "https://brazka.shop/games/" + args.game + "/"
     if args.offer:
-        offers = [(label, int(price), url) for label, price, url in args.offer]
+        offers = [(label, int(price)) for label, price in args.offer]
     else:
         offers = []
         for group in catalog["groups"]:
@@ -139,17 +138,13 @@ def main():
                     not expires or datetime.fromisoformat(expires) > max(publish_at, datetime.now(timezone.utc))
                 ):
                     label = edition.get("editionLabel") or edition["editionId"].replace("-", " ").title()
-                    offers.append((label, price, link))
-    if not 1 <= len(offers) <= 3 or any(price <= 0 for _, price, _ in offers):
+                    offers.append((label, price))
+    if not 1 <= len(offers) <= 3 or any(price <= 0 for _, price in offers):
         parser.error("Provide one to three verified offers with positive prices")
 
     caption = "\n".join([f"{name} · {platform}", "",
-                        *(f"{label} — {price:,} ₽".replace(",", " ") for label, price, _ in offers)])
-    buttons = [{"text": label + " на Фарпосте", "url": url} for label, _, url in offers
-               if urlparse(url).hostname in {"farpost.ru", "www.farpost.ru"}]
-    if not buttons or any(url == link for _, _, url in offers):
-        buttons.append({"text": "Смотреть игру", "url": link})
-    manifest = {"id": args.id, "publishAt": publish_at.isoformat(), "caption": caption, "buttons": buttons}
+                        *(f"{label} — {price:,} ₽".replace(",", " ") for label, price in offers)])
+    manifest = {"id": args.id, "publishAt": publish_at.isoformat(), "caption": caption}
     draw_card(load_art(args.art or game["image"]), name, platform, offers, args.output, args.focus_x)
     args.output.with_suffix(".json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     if args.upload:
