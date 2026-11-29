@@ -131,7 +131,7 @@ def main():
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", args.id):
         parser.error("--id must be a lowercase slug, at most 80 characters")
 
-    catalog = json.loads((ROOT / "games.json").read_text())
+    catalog = json.loads((ROOT / "games.json").read_text(encoding="utf-8"))
     game = catalog["titles"][args.game]
     name = args.title or game["title"]
     platform = game.get("platform", "PlayStation")
@@ -156,7 +156,7 @@ def main():
     caption = f"{name} · {platform}"
     manifest = {"id": args.id, "publishAt": publish_at.isoformat(), "caption": caption}
     draw_card(load_art(args.art or game["image"]), name, platform, offers, args.output, args.focus_x)
-    args.output.with_suffix(".json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    args.output.with_suffix(".json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if args.upload:
         schedule(manifest, args.output)
 
