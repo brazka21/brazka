@@ -6763,6 +6763,112 @@
           "summary": "Полная версия ремейка классической ролевой игры с русской озвучкой и текстом.",
           "title": "Gothic 1 Remake — Standard Edition",
           "verifiedAt": "2026-11-30"
+        },
+        {
+          "availability": {
+            "india": "available",
+            "turkey": "available"
+          },
+          "discounts": {
+            "india": {
+              "percent": 30,
+              "endsAt": "2026-11-30T23:59:00Z",
+              "storeOriginal": 2999.0
+            },
+            "turkey": {
+              "percent": 30,
+              "endsAt": "2026-11-30T23:59:00Z",
+              "storeOriginal": 2149.0
+            }
+          },
+          "edition": "Standard Edition",
+          "editionId": "standard",
+          "editionOrder": 0,
+          "features": [
+            "Полная игра Ready or Not для PS5",
+            "Тактическая одиночная кампания",
+            "Сетевой кооператив до 5 игроков с кроссплеем",
+            "Русский текст и английская озвучка"
+          ],
+          "gameId": "ready-or-not",
+          "image": "https://image.api.playstation.com/vulcan/ap/rnd/202504/0914/ccad4abd77d40d3b3c7d77b8e4c9024fae86df781334ed93.png",
+          "imageDimensions": {
+            "height": 1024,
+            "width": 1024
+          },
+          "imageRole": "MASTER",
+          "platform": "PS5",
+          "prices": {
+            "india": 4500,
+            "turkey": 4300
+          },
+          "pricingBasis": {
+            "india": {
+              "cards": [
+                1000,
+                1000,
+                1000
+              ],
+              "cardCosts": [
+                1073,
+                1073,
+                1073
+              ],
+              "cardUrls": [
+                "https://plati.market/itm/24-7-auto-playstation-1000-inr-gift-card/5265469",
+                "https://plati.market/itm/24-7-auto-playstation-1000-inr-gift-card/5265469",
+                "https://plati.market/itm/24-7-auto-playstation-1000-inr-gift-card/5265469"
+              ],
+              "cost": 3219,
+              "wallet": 3000,
+              "maxDeliveredCodes": 3,
+              "price": 4500,
+              "verifiedAt": "2026-11-30T22:05:31Z",
+              "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
+              "publishedPrice": 4500
+            },
+            "turkey": {
+              "cards": [
+                250,
+                500,
+                1000
+              ],
+              "cardCosts": [
+                420,
+                870,
+                1738
+              ],
+              "cardUrls": [
+                "https://plati.market/itm/24-7-auto-playstation-250-try-gift-card/5261862",
+                "https://plati.market/itm/24-7-auto-playstation-500-try-gift-card/5250439",
+                "https://plati.market/itm/24-7-auto-playstation-1000-try-gift-card/5254478"
+              ],
+              "cost": 3028,
+              "wallet": 1750,
+              "maxDeliveredCodes": 3,
+              "price": 4300,
+              "verifiedAt": "2026-11-30T22:05:31Z",
+              "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
+              "publishedPrice": 4300
+            }
+          },
+          "release": "Уже в продаже",
+          "releaseDate": "2025-07-15T07:00:00Z",
+          "storePriceVerifiedAt": {
+            "india": "2026-11-30T22:05:31Z",
+            "turkey": "2026-11-30T22:05:31Z"
+          },
+          "storePrices": {
+            "india": 2099.0,
+            "turkey": 1504.30
+          },
+          "storeUrls": {
+            "india": "https://store.playstation.com/en-in/product/UP6322-PPSA18605_00-0342498734252743",
+            "turkey": "https://store.playstation.com/en-tr/product/UP6322-PPSA18605_00-0342498734252743"
+          },
+          "summary": "Полная версия тактического шутера с одиночной кампанией и сетевым кооперативом.",
+          "title": "Ready or Not — Standard Edition",
+          "verifiedAt": "2026-11-30"
         }
       ],
       "id": "new",
@@ -12600,7 +12706,46 @@
       "title": "The Witcher 3: Wild Hunt",
       "releaseVerifiedAt": "2026-11-29T18:03:32Z",
       "releaseSource": "https://store.playstation.com/en-tr/product/EP4497-PPSA04021_00-0000000000GOTY11"
+    },
+    "ready-or-not": {
+      "aliases": [
+        "ready or not ps5",
+        "ready or not купить ps5",
+        "реди ор нот ps5",
+        "ready or not цена",
+        "ready or not турция"
+      ],
+      "demandEvidence": {
+        "limitation": "Официальная витрина подтверждает текущую популярность игры в Турции, но не является российской поисковой частотностью. Wordstat и Keyword Planner требуют входа; доступная подтверждённая статистика покупательских запросов по России не получена.",
+        "metric": "presence in official Turkey PS Store bestsellers, not search volume",
+        "period": "2026-11-30",
+        "source": "https://store.playstation.com/tr-tr/category/9b105985-bab7-4b87-96d5-789a7fe6c786/3",
+        "verifiedAt": "2026-11-30T22:05:31Z"
+      },
+      "description": "Тактический шутер о работе отряда SWAT: планируй операции, отдавай приказы и проходи напряжённые задания в одиночку или в сетевом кооперативе.",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202504/0914/ccad4abd77d40d3b3c7d77b8e4c9024fae86df781334ed93.png",
+      "imageDimensions": {
+        "height": 1024,
+        "width": 1024
+      },
+      "imageRole": "MASTER",
+      "multiplayer": {
+        "label": "1 игрок офлайн · до 5 игроков по сети",
+        "local": false,
+        "note": "Одиночная кампания доступна офлайн; сетевой кооператив с кроссплеем поддерживает до пяти игроков и требует PS Plus. Подтверждён русский текст; озвучка — английская.",
+        "online": true,
+        "source": "https://store.playstation.com/en-tr/product/UP6322-PPSA18605_00-0342498734252743",
+        "split": false,
+        "verifiedAt": "2026-11-30T22:05:31Z"
+      },
+      "platform": "PS5",
+      "priority": 57,
+      "release": "Уже в продаже",
+      "releaseDate": "2025-07-15T07:00:00Z",
+      "title": "Ready or Not",
+      "releaseVerifiedAt": "2026-11-30T22:05:31Z",
+      "releaseSource": "https://store.playstation.com/en-tr/product/UP6322-PPSA18605_00-0342498734252743"
     }
   },
-  "updated": "2026-11-30T18:05:20Z"
+  "updated": "2026-11-30T22:05:31Z"
 }
