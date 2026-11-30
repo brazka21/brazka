@@ -6692,6 +6692,77 @@
           "summary": "Полная игра, оружие и косметические предметы, цифровые артбук, саундтрек и новелла, а также хоррор-фильтр 1980-х.",
           "title": "Clive Barker's Hellraiser: Revival — Deluxe Edition",
           "verifiedAt": "2026-11-30"
+        },
+        {
+          "availability": {
+            "turkey": "available"
+          },
+          "discounts": {
+            "turkey": {
+              "percent": 20,
+              "endsAt": "2026-11-30T23:59:00Z",
+              "storeOriginal": 2579.0
+            }
+          },
+          "edition": "Standard Edition",
+          "editionId": "standard",
+          "editionOrder": 0,
+          "features": [
+            "Полная игра Gothic 1 Remake для PS5",
+            "Открытый мир и более 50 часов прохождения",
+            "Разветвлённый сюжет и три фракции",
+            "Настраиваемая сложность, пауза и ручные сохранения",
+            "Русская озвучка и русский текст"
+          ],
+          "gameId": "gothic-1-remake",
+          "image": "https://image.api.playstation.com/vulcan/ap/rnd/202507/0714/683bb359dcdc3856e433ebadaa56dde7fc04403cea152cf7.png",
+          "imageDimensions": {
+            "height": 1024,
+            "width": 1024
+          },
+          "imageRole": "MASTER",
+          "platform": "PS5",
+          "prices": {
+            "india": null,
+            "turkey": 5100
+          },
+          "pricingBasis": {
+            "turkey": {
+              "cards": [
+                250,
+                2000
+              ],
+              "cardCosts": [
+                420,
+                3393
+              ],
+              "cardUrls": [
+                "https://plati.market/itm/24-7-auto-playstation-250-try-gift-card/5261862",
+                "https://plati.market/itm/24-7-auto-playstation-2000-try-gift-card/5250601"
+              ],
+              "cost": 3813,
+              "wallet": 2250,
+              "maxDeliveredCodes": 2,
+              "price": 5100,
+              "verifiedAt": "2026-11-30T10:09:13Z",
+              "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
+              "publishedPrice": 5100
+            }
+          },
+          "release": "Уже в продаже",
+          "storePriceVerifiedAt": {
+            "turkey": "2026-11-30T18:05:20Z"
+          },
+          "storePrices": {
+            "turkey": 2063.2
+          },
+          "storeUrls": {
+            "india": "https://store.playstation.com/en-in/product/EP4389-PPSA09827_00-GOTHIC1REMAKE000",
+            "turkey": "https://store.playstation.com/en-tr/product/EP4389-PPSA09827_00-GOTHIC1REMAKE000"
+          },
+          "summary": "Полная версия ремейка классической ролевой игры с русской озвучкой и текстом.",
+          "title": "Gothic 1 Remake — Standard Edition",
+          "verifiedAt": "2026-11-30"
         }
       ],
       "id": "new",
@@ -12453,6 +12524,44 @@
       "releaseVerifiedAt": "2026-11-30T14:08:27Z",
       "releaseSource": "https://store.playstation.com/en-tr/product/EP6853-PPSA25642_00-0082868685413873"
     },
+    "gothic-1-remake": {
+      "aliases": [
+        "gothic 1 remake ps5",
+        "gothic 1 remake купить ps5",
+        "готика 1 ремейк ps5",
+        "готика ремейк цена",
+        "gothic 1 remake турция"
+      ],
+      "demandEvidence": {
+        "limitation": "Официальная витрина подтверждает текущую популярность игры в Турции, но не является российской поисковой частотностью. Wordstat и Keyword Planner требуют входа; доступные результаты Google Trends не дали статистику по запросу за Россию.",
+        "metric": "presence in official Turkey PS Store bestsellers, not search volume",
+        "period": "2026-11-30",
+        "source": "https://store.playstation.com/tr-tr/category/9b105985-bab7-4b87-96d5-789a7fe6c786/3",
+        "verifiedAt": "2026-11-30T18:05:20Z"
+      },
+      "description": "Вернись в Долину Рудников в полном ремейке культовой ролевой игры: исследуй живой открытый мир, выбери одну из трёх фракций и меняй историю своими решениями.",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202507/0714/683bb359dcdc3856e433ebadaa56dde7fc04403cea152cf7.png",
+      "imageDimensions": {
+        "height": 1024,
+        "width": 1024
+      },
+      "imageRole": "MASTER",
+      "multiplayer": {
+        "label": "1 игрок · без сетевого режима",
+        "local": false,
+        "note": "Сюжетная ролевая игра для одного игрока. Подтверждены русская озвучка и русский текст.",
+        "online": false,
+        "source": "https://store.playstation.com/en-tr/product/EP4389-PPSA09827_00-GOTHIC1REMAKE000",
+        "split": false,
+        "verifiedAt": "2026-11-30T18:05:20Z"
+      },
+      "platform": "PS5",
+      "priority": 56,
+      "release": "Уже в продаже",
+      "title": "Gothic 1 Remake",
+      "releaseVerifiedAt": "2026-11-30T18:05:20Z",
+      "releaseSource": "https://store.playstation.com/en-tr/product/EP4389-PPSA09827_00-GOTHIC1REMAKE000"
+    },
     "the-witcher-3": {
       "aliases": [
         "ведьмак 3",
@@ -12493,5 +12602,5 @@
       "releaseSource": "https://store.playstation.com/en-tr/product/EP4497-PPSA04021_00-0000000000GOTY11"
     }
   },
-  "updated": "2026-11-30T14:08:27Z"
+  "updated": "2026-11-30T18:05:20Z"
 }
