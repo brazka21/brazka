@@ -6547,6 +6547,151 @@
           "summary": "Полная игра, три эксклюзивных машины, особая окраска, три аркадных события, баннер игрока и цифровой артбук.",
           "title": "STAR WARS: Galactic Racer — Deluxe Edition",
           "verifiedAt": "2026-11-30"
+        },
+        {
+          "availability": {
+            "turkey": "available"
+          },
+          "discounts": {
+            "turkey": {
+              "percent": 20,
+              "endsAt": "2026-11-30T23:59:00Z",
+              "storeOriginal": 1749.0
+            }
+          },
+          "edition": "Standard Edition",
+          "editionId": "standard",
+          "editionOrder": 0,
+          "features": [
+            "Полная игра Clive Barker's Hellraiser: Revival для PS5",
+            "Сюжетная хоррор-кампания для одного игрока",
+            "Ручные сохранения и настраиваемая сложность",
+            "Русский текст"
+          ],
+          "gameId": "hellraiser-revival",
+          "image": "https://image.api.playstation.com/vulcan/ap/rnd/202507/1809/519956b48e154b9614439f012e7a7bb05130ddbdabf600e7.png",
+          "imageDimensions": {
+            "height": 1024,
+            "width": 1024
+          },
+          "imageRole": "MASTER",
+          "platform": "PS5",
+          "prices": {
+            "india": null,
+            "turkey": 3900
+          },
+          "pricingBasis": {
+            "turkey": {
+              "cards": [
+                500,
+                1000
+              ],
+              "cardCosts": [
+                870,
+                1738
+              ],
+              "cardUrls": [
+                "https://plati.market/itm/24-7-auto-playstation-500-try-gift-card/5250439",
+                "https://plati.market/itm/24-7-auto-playstation-1000-try-gift-card/5254478"
+              ],
+              "cost": 2608,
+              "wallet": 1500,
+              "maxDeliveredCodes": 2,
+              "price": 3900,
+              "verifiedAt": "2026-11-30T14:08:27Z",
+              "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
+              "publishedPrice": 3900
+            }
+          },
+          "release": "Уже в продаже",
+          "storePriceVerifiedAt": {
+            "turkey": "2026-11-30T14:08:27Z"
+          },
+          "storePrices": {
+            "turkey": 1399.2
+          },
+          "storeUrls": {
+            "india": "https://store.playstation.com/en-in/product/EP6853-PPSA25642_00-0082868685413873",
+            "turkey": "https://store.playstation.com/en-tr/product/EP6853-PPSA25642_00-0082868685413873"
+          },
+          "summary": "Полная версия сюжетного хоррора о противостоянии Пинхеду и культу сенобитов.",
+          "title": "Clive Barker's Hellraiser: Revival — Standard Edition",
+          "verifiedAt": "2026-11-30"
+        },
+        {
+          "availability": {
+            "turkey": "available"
+          },
+          "discounts": {
+            "turkey": {
+              "percent": 20,
+              "endsAt": "2026-11-30T23:59:00Z",
+              "storeOriginal": 2149.0
+            }
+          },
+          "edition": "Deluxe Edition",
+          "editionId": "deluxe",
+          "editionOrder": 1,
+          "features": [
+            "Полная игра Clive Barker's Hellraiser: Revival для PS5",
+            "Оружие The Nailer и три косметических предмета для оружия",
+            "Брелок Leviathan",
+            "Цифровые артбук, саундтрек и новелла Bleeding Hearts",
+            "Фильтр в стиле хорроров 1980-х",
+            "Русский текст"
+          ],
+          "gameId": "hellraiser-revival",
+          "image": "https://image.api.playstation.com/vulcan/ap/rnd/202608/1314/aecf3b890cd36fe56211dcbe4e15ed1aa55428daea316587.png",
+          "imageDimensions": {
+            "height": 1024,
+            "width": 1024
+          },
+          "imageRole": "MASTER",
+          "platform": "PS5",
+          "prices": {
+            "india": null,
+            "turkey": 4300
+          },
+          "pricingBasis": {
+            "turkey": {
+              "cards": [
+                250,
+                500,
+                1000
+              ],
+              "cardCosts": [
+                420,
+                870,
+                1738
+              ],
+              "cardUrls": [
+                "https://plati.market/itm/24-7-auto-playstation-250-try-gift-card/5261862",
+                "https://plati.market/itm/24-7-auto-playstation-500-try-gift-card/5250439",
+                "https://plati.market/itm/24-7-auto-playstation-1000-try-gift-card/5254478"
+              ],
+              "cost": 3028,
+              "wallet": 1750,
+              "maxDeliveredCodes": 3,
+              "price": 4300,
+              "verifiedAt": "2026-11-30T14:08:27Z",
+              "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
+              "publishedPrice": 4300
+            }
+          },
+          "release": "Уже в продаже",
+          "storePriceVerifiedAt": {
+            "turkey": "2026-11-30T14:08:27Z"
+          },
+          "storePrices": {
+            "turkey": 1719.2
+          },
+          "storeUrls": {
+            "india": "https://store.playstation.com/en-in/product/EP6853-PPSA25642_00-DELUXE0000000000",
+            "turkey": "https://store.playstation.com/en-tr/product/EP6853-PPSA25642_00-DELUXE0000000000"
+          },
+          "summary": "Полная игра, оружие и косметические предметы, цифровые артбук, саундтрек и новелла, а также хоррор-фильтр 1980-х.",
+          "title": "Clive Barker's Hellraiser: Revival — Deluxe Edition",
+          "verifiedAt": "2026-11-30"
         }
       ],
       "id": "new",
@@ -12266,6 +12411,48 @@
       "releaseVerifiedAt": "2026-11-30T10:09:13Z",
       "releaseSource": "https://store.playstation.com/en-in/product/UP8737-PPSA28416_00-SWGALACTICRACER1"
     },
+    "hellraiser-revival": {
+      "aliases": [
+        "hellraiser revival ps5",
+        "hellraiser revival купить ps5",
+        "хеллрейзер revival",
+        "hellraiser revival цена",
+        "hellraiser revival турция"
+      ],
+      "demandEvidence": {
+        "limitation": "Официальный чарт загрузок подтверждает популярность игры в США/Канаде и Европе, но не является российской поисковой частотностью. Доступная подтверждённая статистика покупательских запросов по России не получена.",
+        "metric": "PS5 downloads chart rank, not search volume",
+        "period": "2026-10",
+        "publishedAt": "2026-11-04",
+        "rankEU": 18,
+        "rankUSCanada": 13,
+        "source": "https://blog.playstation.com/2026/11/04/playstation-store-october-2026s-top-downloads/",
+        "verifiedAt": "2026-11-30T14:08:27Z"
+      },
+      "description": "Сюжетный хоррор от первого лица во вселенной Hellraiser: Эйдан использует силы таинственной шкатулки, сражается с культом и пытается спасти Санни из Лабиринта.",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202507/1809/519956b48e154b9614439f012e7a7bb05130ddbdabf600e7.png",
+      "imageDimensions": {
+        "height": 1024,
+        "width": 1024
+      },
+      "imageRole": "MASTER",
+      "multiplayer": {
+        "label": "1 игрок · без сетевого режима",
+        "local": false,
+        "note": "Сюжетная игра для одного игрока с офлайн-режимом. Подтверждён русский текст; озвучка — английская.",
+        "online": false,
+        "source": "https://store.playstation.com/en-tr/product/EP6853-PPSA25642_00-0082868685413873",
+        "split": false,
+        "verifiedAt": "2026-11-30T14:08:27Z"
+      },
+      "platform": "PS5",
+      "priority": 55,
+      "release": "Уже в продаже",
+      "releaseDate": "2026-10-08T12:00:00Z",
+      "title": "Clive Barker's Hellraiser: Revival",
+      "releaseVerifiedAt": "2026-11-30T14:08:27Z",
+      "releaseSource": "https://store.playstation.com/en-tr/product/EP6853-PPSA25642_00-0082868685413873"
+    },
     "the-witcher-3": {
       "aliases": [
         "ведьмак 3",
@@ -12306,5 +12493,5 @@
       "releaseSource": "https://store.playstation.com/en-tr/product/EP4497-PPSA04021_00-0000000000GOTY11"
     }
   },
-  "updated": "2026-11-30T10:09:13Z"
+  "updated": "2026-11-30T14:08:27Z"
 }
