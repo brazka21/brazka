@@ -6361,6 +6361,192 @@
           "summary": "Полная игра, три набора костюмов, цифровой артбук, карта Embervale и оригинальный саундтрек.",
           "title": "Enshrouded — Deluxe Edition",
           "verifiedAt": "2026-11-30"
+        },
+        {
+          "availability": {
+            "india": "available",
+            "turkey": "available"
+          },
+          "discounts": {
+            "india": {
+              "percent": 20,
+              "endsAt": "2026-11-30T23:59:00Z",
+              "storeOriginal": 3499
+            },
+            "turkey": {
+              "percent": 20,
+              "endsAt": "2026-11-30T23:59:00Z",
+              "storeOriginal": 1499.0
+            }
+          },
+          "edition": "Standard Edition",
+          "editionId": "standard",
+          "editionOrder": 0,
+          "features": [
+            "Полная игра STAR WARS: Galactic Racer для PS5",
+            "Сюжетная кампания для одного игрока",
+            "Сетевые PvP-заезды до 12 игроков",
+            "Разные классы репульсорной техники и настройка машин",
+            "Улучшения для PS5 Pro",
+            "Русского языка нет"
+          ],
+          "gameId": "star-wars-galactic-racer",
+          "image": "https://image.api.playstation.com/vulcan/ap/rnd/202602/1713/58ef6a7a23ea91e8b89e02f00792bde4c839daa63b90da0e.png",
+          "imageDimensions": {
+            "height": 1024,
+            "width": 1024
+          },
+          "imageRole": "MASTER",
+          "platform": "PS5",
+          "prices": {
+            "india": 6700,
+            "turkey": 3400
+          },
+          "pricingBasis": {
+            "india": {
+              "cards": [
+                5000
+              ],
+              "cardCosts": [
+                5448
+              ],
+              "cardUrls": [
+                "https://plati.market/itm/24-7-auto-playstation-5000-inr-gift-card/5533269"
+              ],
+              "cost": 5448,
+              "wallet": 5000,
+              "maxDeliveredCodes": 2,
+              "price": 6700,
+              "verifiedAt": "2026-11-30T10:09:13Z",
+              "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
+              "publishedPrice": 6700
+            },
+            "turkey": {
+              "cards": [
+                250,
+                1000
+              ],
+              "cardCosts": [
+                420,
+                1738
+              ],
+              "cardUrls": [
+                "https://plati.market/itm/24-7-auto-playstation-250-try-gift-card/5261862",
+                "https://plati.market/itm/24-7-auto-playstation-1000-try-gift-card/5254478"
+              ],
+              "cost": 2158,
+              "wallet": 1250,
+              "maxDeliveredCodes": 2,
+              "price": 3400,
+              "verifiedAt": "2026-11-30T10:09:13Z",
+              "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
+              "publishedPrice": 3400
+            }
+          },
+          "release": "Уже в продаже",
+          "storePriceVerifiedAt": {
+            "india": "2026-11-30T10:09:13Z",
+            "turkey": "2026-11-30T10:09:13Z"
+          },
+          "storePrices": {
+            "india": 2799,
+            "turkey": 1199.2
+          },
+          "storeUrls": {
+            "india": "https://store.playstation.com/en-in/product/UP8737-PPSA28416_00-SWGALACTICRACER1",
+            "turkey": "https://store.playstation.com/en-tr/product/UP8737-PPSA28416_00-SWGALACTICRACER1"
+          },
+          "summary": "Полная версия гоночного приключения Star Wars с одиночной кампанией и сетевыми PvP-заездами до двенадцати игроков.",
+          "title": "STAR WARS: Galactic Racer — Standard Edition",
+          "verifiedAt": "2026-11-30"
+        },
+        {
+          "availability": {
+            "india": "available",
+            "turkey": "available"
+          },
+          "discounts": {},
+          "edition": "Deluxe Edition",
+          "editionId": "deluxe",
+          "editionOrder": 1,
+          "features": [
+            "Полная игра STAR WARS: Galactic Racer для PS5",
+            "Три эксклюзивных транспортных средства Kor Sarun",
+            "Эксклюзивная окраска в стиле истребителя Naboo N-1",
+            "Три дополнительных аркадных события",
+            "Баннер игрока Deluxe и цифровой артбук",
+            "Сетевые PvP-заезды до 12 игроков",
+            "Русского языка нет"
+          ],
+          "gameId": "star-wars-galactic-racer",
+          "image": "https://image.api.playstation.com/vulcan/ap/rnd/202604/2012/319605fe4a12caa7ba62461b5f60ac88cffc80a966701f3a.png",
+          "imageDimensions": {
+            "height": 1024,
+            "width": 1024
+          },
+          "imageRole": "MASTER",
+          "platform": "PS5",
+          "prices": {
+            "india": 6700,
+            "turkey": 5100
+          },
+          "pricingBasis": {
+            "india": {
+              "cards": [
+                5000
+              ],
+              "cardCosts": [
+                5448
+              ],
+              "cardUrls": [
+                "https://plati.market/itm/24-7-auto-playstation-5000-inr-gift-card/5533269"
+              ],
+              "cost": 5448,
+              "wallet": 5000,
+              "maxDeliveredCodes": 2,
+              "price": 6700,
+              "verifiedAt": "2026-11-30T10:09:13Z",
+              "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
+              "publishedPrice": 6700
+            },
+            "turkey": {
+              "cards": [
+                250,
+                2000
+              ],
+              "cardCosts": [
+                420,
+                3393
+              ],
+              "cardUrls": [
+                "https://plati.market/itm/24-7-auto-playstation-250-try-gift-card/5261862",
+                "https://plati.market/itm/24-7-auto-playstation-2000-try-gift-card/5250601"
+              ],
+              "cost": 3813,
+              "wallet": 2250,
+              "maxDeliveredCodes": 2,
+              "price": 5100,
+              "verifiedAt": "2026-11-30T10:09:13Z",
+              "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
+              "publishedPrice": 5100
+            }
+          },
+          "release": "Уже в продаже",
+          "storePriceVerifiedAt": {
+            "india": "2026-11-30T10:09:13Z",
+            "turkey": "2026-11-30T10:09:13Z"
+          },
+          "storePrices": {
+            "india": 4799,
+            "turkey": 2149.0
+          },
+          "storeUrls": {
+            "india": "https://store.playstation.com/en-in/product/UP8737-PPSA28416_00-SWGRDELUXEBUNDLE",
+            "turkey": "https://store.playstation.com/en-tr/product/UP8737-PPSA28416_00-SWGRDELUXEBUNDLE"
+          },
+          "summary": "Полная игра, три эксклюзивных машины, особая окраска, три аркадных события, баннер игрока и цифровой артбук.",
+          "title": "STAR WARS: Galactic Racer — Deluxe Edition",
+          "verifiedAt": "2026-11-30"
         }
       ],
       "id": "new",
@@ -12038,6 +12224,48 @@
       "releaseVerifiedAt": "2026-11-30T06:07:07Z",
       "releaseSource": "https://store.playstation.com/tr-tr/product/EP4137-PPSA32539_00-0013250200429445"
     },
+    "star-wars-galactic-racer": {
+      "aliases": [
+        "star wars galactic racer ps5",
+        "star wars galactic racer купить ps5",
+        "звездные войны galactic racer",
+        "star wars galactic racer цена",
+        "star wars galactic racer турция"
+      ],
+      "demandEvidence": {
+        "limitation": "Официальный чарт загрузок подтверждает популярность игры в США/Канаде и Европе, но не является российской поисковой частотностью. Доступная подтверждённая статистика покупательских запросов по России не получена.",
+        "metric": "PS5 downloads chart rank, not search volume",
+        "period": "2026-10",
+        "publishedAt": "2026-11-04",
+        "rankEU": 8,
+        "rankUSCanada": 8,
+        "source": "https://blog.playstation.com/2026/11/04/playstation-store-october-2026s-top-downloads/",
+        "verifiedAt": "2026-11-30T10:09:13Z"
+      },
+      "description": "Гоночное приключение во вселенной Star Wars с сюжетной кампанией, заездами на разных классах репульсорной техники, настройкой машин и сетевыми PvP-гонками.",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202602/1713/58ef6a7a23ea91e8b89e02f00792bde4c839daa63b90da0e.png",
+      "imageDimensions": {
+        "height": 1024,
+        "width": 1024
+      },
+      "imageRole": "MASTER",
+      "multiplayer": {
+        "label": "1 игрок офлайн · до 12 игроков по сети",
+        "local": false,
+        "note": "Сюжетная кампания доступна одному игроку; сетевые PvP-заезды поддерживают до двенадцати игроков и требуют PS Plus. Русского языка в официальном списке нет.",
+        "online": true,
+        "source": "https://store.playstation.com/en-tr/product/UP8737-PPSA28416_00-SWGALACTICRACER1",
+        "split": false,
+        "verifiedAt": "2026-11-30T10:09:13Z"
+      },
+      "platform": "PS5",
+      "priority": 54,
+      "release": "Уже в продаже",
+      "releaseDate": "2026-10-06T09:00:00Z",
+      "title": "STAR WARS: Galactic Racer",
+      "releaseVerifiedAt": "2026-11-30T10:09:13Z",
+      "releaseSource": "https://store.playstation.com/en-in/product/UP8737-PPSA28416_00-SWGALACTICRACER1"
+    },
     "the-witcher-3": {
       "aliases": [
         "ведьмак 3",
@@ -12078,5 +12306,5 @@
       "releaseSource": "https://store.playstation.com/en-tr/product/EP4497-PPSA04021_00-0000000000GOTY11"
     }
   },
-  "updated": "2026-11-30T06:07:07Z"
+  "updated": "2026-11-30T10:09:13Z"
 }
