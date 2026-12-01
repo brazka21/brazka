@@ -6869,6 +6869,99 @@
           "summary": "Полная версия тактического шутера с одиночной кампанией и сетевым кооперативом.",
           "title": "Ready or Not — Standard Edition",
           "verifiedAt": "2026-11-30"
+        },
+        {
+          "availability": {
+            "india": "available",
+            "turkey": "available"
+          },
+          "discounts": {},
+          "edition": "Deluxe Edition",
+          "editionId": "deluxe",
+          "editionOrder": 1,
+          "features": [
+            "Полная игра Clair Obscur: Expedition 33 для PS5",
+            "Коллекция Flowers: шесть костюмов и причёсок, а также шесть вариантов Gommage",
+            "Костюм Clair для Маэль",
+            "Костюм Obscur для Гюстава",
+            "Русский текст; английская и французская озвучка"
+          ],
+          "gameId": "clair-obscur-expedition-33",
+          "image": "https://image.api.playstation.com/vulcan/ap/rnd/202412/0915/eef31f6d629b295610ed11617ab87f2a8dc393225f97666d.png",
+          "imageDimensions": {
+            "height": 1024,
+            "width": 1024
+          },
+          "imageRole": "MASTER",
+          "platform": "PS5",
+          "prices": {
+            "india": 5500,
+            "turkey": 5600
+          },
+          "pricingBasis": {
+            "india": {
+              "cards": [
+                2000,
+                2000
+              ],
+              "cardCosts": [
+                2148,
+                2148
+              ],
+              "cardUrls": [
+                "https://plati.market/itm/24-7-auto-playstation-2000-inr-gift-card/5265509",
+                "https://plati.market/itm/24-7-auto-playstation-2000-inr-gift-card/5265509"
+              ],
+              "cost": 4296,
+              "wallet": 4000,
+              "maxDeliveredCodes": 2,
+              "price": 5500,
+              "verifiedAt": "2026-12-01T02:13:06Z",
+              "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
+              "publishedPrice": 5500
+            },
+            "turkey": {
+              "cards": [
+                500,
+                1000,
+                1000
+              ],
+              "cardCosts": [
+                868,
+                1736,
+                1736
+              ],
+              "cardUrls": [
+                "https://plati.market/itm/24-7-auto-playstation-500-try-gift-card/5250439",
+                "https://plati.market/itm/24-7-auto-playstation-1000-try-gift-card/5254478",
+                "https://plati.market/itm/24-7-auto-playstation-1000-try-gift-card/5254478"
+              ],
+              "cost": 4340,
+              "wallet": 2500,
+              "maxDeliveredCodes": 3,
+              "price": 5600,
+              "verifiedAt": "2026-12-01T02:13:06Z",
+              "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
+              "publishedPrice": 5600
+            }
+          },
+          "release": "Уже в продаже",
+          "releaseDate": "2025-04-24T00:00:00Z",
+          "storePriceVerifiedAt": {
+            "india": "2026-12-01T02:13:06Z",
+            "turkey": "2026-12-01T02:13:06Z"
+          },
+          "storePrices": {
+            "india": 3499.0,
+            "turkey": 2099.00
+          },
+          "storeUrls": {
+            "india": "https://store.playstation.com/en-in/product/EP7579-PPSA17599_00-EXP33DX000000PS5",
+            "turkey": "https://store.playstation.com/en-tr/product/EP7579-PPSA17599_00-EXP33DX000000PS5"
+          },
+          "summary": "Полная игра и косметическая коллекция Flowers, а также отдельные костюмы для Маэль и Гюстава.",
+          "title": "Clair Obscur: Expedition 33 — Deluxe Edition",
+          "verifiedAt": "2026-12-01"
         }
       ],
       "id": "new",
@@ -12745,7 +12838,46 @@
       "title": "Ready or Not",
       "releaseVerifiedAt": "2026-11-30T22:05:31Z",
       "releaseSource": "https://store.playstation.com/en-tr/product/UP6322-PPSA18605_00-0342498734252743"
+    },
+    "clair-obscur-expedition-33": {
+      "aliases": [
+        "clair obscur expedition 33 ps5",
+        "clair obscur купить ps5",
+        "клер обскур экспедиция 33 ps5",
+        "экспедиция 33 цена",
+        "clair obscur турция"
+      ],
+      "demandEvidence": {
+        "limitation": "Официальная витрина подтверждает текущую популярность игры в Турции, но не является российской поисковой частотностью. Доступная подтверждённая статистика покупательских запросов по России не получена.",
+        "metric": "presence in official Turkey PS Store bestsellers, not search volume",
+        "period": "2026-12-01",
+        "source": "https://store.playstation.com/tr-tr/category/9b105985-bab7-4b87-96d5-789a7fe6c786/3",
+        "verifiedAt": "2026-12-01T02:13:06Z"
+      },
+      "description": "Пошаговая ролевая игра с активными уклонениями, парированиями и прицеливанием в реальном времени, действие которой разворачивается в мире, вдохновлённом Прекрасной эпохой.",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202412/0915/eef31f6d629b295610ed11617ab87f2a8dc393225f97666d.png",
+      "imageDimensions": {
+        "height": 1024,
+        "width": 1024
+      },
+      "imageRole": "MASTER",
+      "multiplayer": {
+        "label": "1 игрок офлайн",
+        "local": false,
+        "note": "Одиночная игра доступна офлайн; поддерживается Remote Play. Подтверждены русский текст и английская или французская озвучка.",
+        "online": false,
+        "source": "https://store.playstation.com/en-tr/product/EP7579-PPSA17599_00-EXP33DX000000PS5",
+        "split": false,
+        "verifiedAt": "2026-12-01T02:13:06Z"
+      },
+      "platform": "PS5",
+      "priority": 58,
+      "release": "Уже в продаже",
+      "releaseDate": "2025-04-24T00:00:00Z",
+      "title": "Clair Obscur: Expedition 33",
+      "releaseVerifiedAt": "2026-12-01T02:13:06Z",
+      "releaseSource": "https://store.playstation.com/en-tr/product/EP7579-PPSA17599_00-EXP33DX000000PS5"
     }
   },
-  "updated": "2026-11-30T22:05:31Z"
+  "updated": "2026-12-01T02:13:06Z"
 }
