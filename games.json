@@ -6962,6 +6962,84 @@
           "summary": "Полная игра и косметическая коллекция Flowers, а также отдельные костюмы для Маэль и Гюстава.",
           "title": "Clair Obscur: Expedition 33 — Deluxe Edition",
           "verifiedAt": "2026-12-01"
+        },
+        {
+          "availability": {
+            "india": "available",
+            "turkey": "available"
+          },
+          "discounts": {},
+          "edition": "Standard Edition",
+          "editionId": "standard",
+          "editionOrder": 0,
+          "features": [
+            "Полная игра ARK: Survival Ascended для PS5",
+            "Локальный сплит-скрин для двух игроков",
+            "Частные сетевые сессии до восьми игроков и публичные серверы до 70",
+            "Кроссплатформенная сетевая игра",
+            "Русский текст; английская озвучка"
+          ],
+          "gameId": "ark-survival-ascended",
+          "image": "https://image.api.playstation.com/vulcan/ap/rnd/202308/3119/62c379ea2d70eeffdaa610992087f7162ceb5d036a49aa9a.png",
+          "imageDimensions": {
+            "height": 1024,
+            "width": 1024
+          },
+          "imageRole": "MASTER",
+          "platform": "PS5",
+          "prices": {
+            "india": 4500,
+            "turkey": null
+          },
+          "pricingBasis": {
+            "india": {
+              "cards": [
+                1000,
+                1000,
+                1000
+              ],
+              "cardCosts": [
+                1082,
+                1082,
+                1082
+              ],
+              "cardUrls": [
+                "https://plati.market/itm/24-7-auto-playstation-1000-inr-gift-card/5265469",
+                "https://plati.market/itm/24-7-auto-playstation-1000-inr-gift-card/5265469",
+                "https://plati.market/itm/24-7-auto-playstation-1000-inr-gift-card/5265469"
+              ],
+              "cost": 3246,
+              "wallet": 3000,
+              "maxDeliveredCodes": 3,
+              "price": 4500,
+              "verifiedAt": "2026-12-01T06:08:00Z",
+              "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
+              "publishedPrice": 4500
+            },
+            "turkey": {
+              "verificationStatus": "unconfirmed",
+              "verificationReason": "Точная игра доступна в PS Store Турции за 1 599,00 TRY, но на момент проверки у CNLJayCee не было доступной подтверждённой комбинации карт максимум из трёх фактически выдаваемых кодов. Рублёвая цена не опубликована.",
+              "verifiedAt": "2026-12-01T06:08:00Z",
+              "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800"
+            }
+          },
+          "release": "Уже в продаже",
+          "releaseDate": "2023-11-30T17:00:00Z",
+          "storePriceVerifiedAt": {
+            "india": "2026-12-01T06:08:00Z",
+            "turkey": "2026-12-01T06:08:00Z"
+          },
+          "storePrices": {
+            "india": 2749.0,
+            "turkey": 1599.00
+          },
+          "storeUrls": {
+            "india": "https://store.playstation.com/en-in/product/EP0688-PPSA17101_00-SURVIVALASCENDED",
+            "turkey": "https://store.playstation.com/en-tr/product/EP0688-PPSA17101_00-SURVIVALASCENDED"
+          },
+          "summary": "Полная игра с локальным сплит-скрином, сетевой игрой и кроссплеем.",
+          "title": "ARK: Survival Ascended — Standard Edition",
+          "verifiedAt": "2026-12-01"
         }
       ],
       "id": "new",
@@ -12877,7 +12955,46 @@
       "title": "Clair Obscur: Expedition 33",
       "releaseVerifiedAt": "2026-12-01T02:13:06Z",
       "releaseSource": "https://store.playstation.com/en-tr/product/EP7579-PPSA17599_00-EXP33DX000000PS5"
+    },
+    "ark-survival-ascended": {
+      "aliases": [
+        "ark survival ascended ps5",
+        "арк survival ascended ps5",
+        "арк сурвайвал ассендед купить ps5",
+        "ark survival ascended цена",
+        "ark survival ascended турция"
+      ],
+      "demandEvidence": {
+        "limitation": "Официальная витрина подтверждает текущую популярность игры в Турции, но не является российской поисковой частотностью. Доступная подтверждённая статистика покупательских запросов по России не получена.",
+        "metric": "presence in official Turkey PS Store bestsellers, not search volume",
+        "period": "2026-12-01",
+        "source": "https://store.playstation.com/tr-tr/category/9b105985-bab7-4b87-96d5-789a7fe6c786/3",
+        "verifiedAt": "2026-12-01T06:08:00Z"
+      },
+      "description": "Выживание с динозаврами в полностью переработанном мире ARK: исследуй, строй, приручай существ и играй вдвоём на одной PS5 или вместе по сети.",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202308/3119/62c379ea2d70eeffdaa610992087f7162ceb5d036a49aa9a.png",
+      "imageDimensions": {
+        "height": 1024,
+        "width": 1024
+      },
+      "imageRole": "MASTER",
+      "multiplayer": {
+        "label": "До 2 игроков на одной PS5 · до 70 игроков по сети",
+        "local": true,
+        "note": "Поддерживается локальный сплит-скрин для двух игроков, частные сетевые сессии до восьми и публичные серверы до 70 игроков; для онлайна требуется PS Plus. Подтверждён русский текст, озвучка — английская.",
+        "online": true,
+        "source": "https://store.playstation.com/en-tr/product/EP0688-PPSA17101_00-SURVIVALASCENDED",
+        "split": true,
+        "verifiedAt": "2026-12-01T06:08:00Z"
+      },
+      "platform": "PS5",
+      "priority": 59,
+      "release": "Уже в продаже",
+      "releaseDate": "2023-11-30T17:00:00Z",
+      "title": "ARK: Survival Ascended",
+      "releaseVerifiedAt": "2026-12-01T06:08:00Z",
+      "releaseSource": "https://store.playstation.com/en-tr/product/EP0688-PPSA17101_00-SURVIVALASCENDED"
     }
   },
-  "updated": "2026-12-01T02:13:06Z"
+  "updated": "2026-12-01T06:08:00Z"
 }
