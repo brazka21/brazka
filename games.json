@@ -7040,6 +7040,85 @@
           "summary": "Полная игра с локальным сплит-скрином, сетевой игрой и кроссплеем.",
           "title": "ARK: Survival Ascended — Standard Edition",
           "verifiedAt": "2026-12-01"
+        },
+        {
+          "availability": {
+            "india": "available",
+            "turkey": "available"
+          },
+          "discounts": {},
+          "edition": "Standard Edition",
+          "editionId": "standard",
+          "editionOrder": 0,
+          "features": [
+            "Полная игра Planet Zoo 2 для PS5",
+            "Строительство и управление зоопарками",
+            "Водные и летающие животные, природные заповедники",
+            "Режимы Career, Franchise и Sandbox",
+            "Русский текст; английская озвучка"
+          ],
+          "gameId": "planet-zoo-2",
+          "image": "https://image.api.playstation.com/vulcan/ap/rnd/202605/0110/5feefa4c7809beb8bc4fafba1f31cdb45ce8ab3b366252f6.png",
+          "imageDimensions": {
+            "height": 1024,
+            "width": 1024
+          },
+          "imageRole": "MASTER",
+          "platform": "PS5",
+          "prices": {
+            "india": null,
+            "turkey": 5100
+          },
+          "pricingBasis": {
+            "india": {
+              "verificationStatus": "unconfirmed",
+              "verificationReason": "Точная полная игра доступна в PS Store Индии за 2 999 INR, но подтверждённая карточка CNLJayCee номиналом 1 000 INR на момент проверки недоступна, а другой доступной комбинации максимум из трёх фактически выдаваемых кодов этого продавца не подтверждено. Рублёвая цена не опубликована.",
+              "verifiedAt": "2026-12-01T14:12:00.938Z",
+              "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
+              "checkedCardUrl": "https://plati.market/itm/24-7-auto-playstation-1000-inr-gift-card/5265469"
+            },
+            "turkey": {
+              "cards": [
+                250,
+                1000,
+                1000
+              ],
+              "cardCosts": [
+                420,
+                1736,
+                1736
+              ],
+              "cardUrls": [
+                "https://plati.market/itm/24-7-auto-playstation-250-try-gift-card/5261862",
+                "https://plati.market/itm/24-7-auto-playstation-1000-try-gift-card/5254478",
+                "https://plati.market/itm/24-7-auto-playstation-1000-try-gift-card/5254478"
+              ],
+              "cost": 3892,
+              "wallet": 2250,
+              "maxDeliveredCodes": 3,
+              "price": 5100,
+              "publishedPrice": 5100,
+              "verifiedAt": "2026-12-01T14:12:00.938Z",
+              "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800"
+            }
+          },
+          "release": "Уже в продаже",
+          "releaseDate": "2026-10-13T14:00:00Z",
+          "storePriceVerifiedAt": {
+            "india": "2026-12-01T14:12:00.938Z",
+            "turkey": "2026-12-01T14:12:00.938Z"
+          },
+          "storePrices": {
+            "india": 2999,
+            "turkey": 2149
+          },
+          "storeUrls": {
+            "india": "https://store.playstation.com/en-in/product/EP2377-PPSA29934_00-PLANETZOO2000000",
+            "turkey": "https://store.playstation.com/en-tr/product/EP2377-PPSA29934_00-PLANETZOO2000000"
+          },
+          "summary": "Полная версия симулятора зоопарка для PS5 с русским текстом и сетевыми функциями Franchise и Frontier Workshop.",
+          "title": "Planet Zoo 2 — Standard Edition",
+          "verifiedAt": "2026-12-02"
         }
       ],
       "id": "new",
@@ -12994,7 +13073,49 @@
       "title": "ARK: Survival Ascended",
       "releaseVerifiedAt": "2026-12-01T06:08:00Z",
       "releaseSource": "https://store.playstation.com/en-tr/product/EP0688-PPSA17101_00-SURVIVALASCENDED"
+    },
+    "planet-zoo-2": {
+      "aliases": [
+        "planet zoo 2 ps5",
+        "планет зоо 2 ps5",
+        "planet zoo 2 купить ps5",
+        "planet zoo 2 цена",
+        "planet zoo 2 турция"
+      ],
+      "demandEvidence": {
+        "limitation": "Официальный европейский чарт загрузок PS Store, а не российская поисковая частотность. Доступная подтверждённая статистика покупательских запросов по России не получена.",
+        "metric": "PS5 downloads chart rank, not search volume",
+        "period": "2026-10",
+        "publishedAt": "2026-11-04",
+        "rank": 10,
+        "region": "Europe",
+        "source": "https://blog.playstation.com/2026/11/04/playstation-store-october-2026s-top-downloads/",
+        "verifiedAt": "2026-12-01T14:12:00.938Z"
+      },
+      "description": "Построй и развивай собственные зоопарки с водными и летающими животными, природными заповедниками и обменом животных через сетевой режим Franchise.",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202605/0110/5feefa4c7809beb8bc4fafba1f31cdb45ce8ab3b366252f6.png",
+      "imageDimensions": {
+        "height": 1024,
+        "width": 1024
+      },
+      "imageRole": "MASTER",
+      "multiplayer": {
+        "label": "1 игрок · сетевые функции",
+        "local": false,
+        "note": "Игра рассчитана на одного игрока. Подключение к сети используется для режима Franchise, обмена животными и Frontier Workshop; совместная игра не заявлена. Подтверждён русский текст, русской озвучки нет.",
+        "online": false,
+        "source": "https://store.playstation.com/en-tr/product/EP2377-PPSA29934_00-PLANETZOO2000000",
+        "split": false,
+        "verifiedAt": "2026-12-01T14:12:00.938Z"
+      },
+      "platform": "PS5",
+      "priority": 60,
+      "release": "Уже в продаже",
+      "releaseDate": "2026-10-13T14:00:00Z",
+      "releaseVerifiedAt": "2026-12-01T14:12:00.938Z",
+      "releaseSource": "https://store.playstation.com/en-tr/product/EP2377-PPSA29934_00-PLANETZOO2000000",
+      "title": "Planet Zoo 2"
     }
   },
-  "updated": "2026-12-01T06:08:00Z"
+  "updated": "2026-12-01T14:12:00.938Z"
 }
