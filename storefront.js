@@ -14,7 +14,10 @@ ym(112697107,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',
 
 const CONTACT_URL = 'https://t.me/razim954';
 const REGIONS = ['turkey'];
-const REGION_LABELS = {turkey:'🇹🇷 Турция'};
+const REGION_LABELS = {turkey:'🇹🇷 Турция',india:'🇮🇳 Индия',poland:'🇵🇱 Польша'};
+const editionRegions = edition => edition.regions ?? REGIONS;
+const gameRegions = game => [...new Set(game.editions.flatMap(editionRegions))];
+const editionPrice = edition => Math.min(...editionRegions(edition).map(region=>currentPrice(edition,region)??Infinity));
 const plusAnnualPromotion = {
   endsAt: Date.parse('2026-12-01T00:00:00+03:00'),
   prices: { essential: 5990, extra: 8590, deluxe: 8590 },
@@ -29,13 +32,13 @@ const money = value => Number.isFinite(value) && value > 0 ? new Intl.NumberForm
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cleanSearch = value => String(value).toLowerCase().replace(/[™®’'`]/g,'').replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim();
 function activeDiscount(edition, region, now=Date.now()) {
-  if(!REGIONS.includes(region))return null;
+  if(!editionRegions(edition).includes(region))return null;
   if(edition.availability?.[region]==='unavailable')return null;
   const sale = edition.discounts?.[region];
   return sale && sale.percent > 0 && Date.parse(sale.endsAt) > now ? sale : null;
 }
 function currentPrice(edition, region, now=Date.now()) {
-  if(!REGIONS.includes(region))return null;
+  if(!editionRegions(edition).includes(region))return null;
   if(edition.availability?.[region]==='unavailable')return null;
   const sale=edition.discounts?.[region];
   if(sale?.endsAt && Date.parse(sale.endsAt)<=now) return null;
@@ -43,8 +46,8 @@ function currentPrice(edition, region, now=Date.now()) {
   return Number.isFinite(price)&&price>0 ? price : null;
 }
 function minPrice(game,region) { const values=game.editions.map(e=>currentPrice(e,region)).filter(Number.isFinite);return values.length?Math.min(...values):null; }
-function lowestPrice(game) {const p=REGIONS.map(r=>minPrice(game,r)).filter(Number.isFinite);return p.length?Math.min(...p):Infinity;}
-function maxDiscount(game) {return Math.max(0,...game.editions.flatMap(e=>REGIONS.map(r=>activeDiscount(e,r)?.percent||0)));}
+function lowestPrice(game) {const p=gameRegions(game).map(r=>minPrice(game,r)).filter(Number.isFinite);return p.length?Math.min(...p):Infinity;}
+function maxDiscount(game) {return Math.max(0,...game.editions.flatMap(e=>editionRegions(e).map(r=>activeDiscount(e,r)?.percent||0)));}
 function normalizeCatalog(data) {
   const byId=new Map();
   for(const group of data.groups||[])for(const edition of group.games||[]){
@@ -78,7 +81,7 @@ if(typeof document!=='undefined'){
   function cartId(item){return [item.type,item.gameId||'',item.editionId||'',item.packId||'',item.planId||'',item.months||'',item.region||''].join(':');}
   function validCartItem(item){
     if(!item||typeof item!=='object')return null;
-    if(item.type==='game'&&typeof item.gameId==='string'&&typeof item.editionId==='string'&&REGIONS.includes(item.region))return {type:'game',gameId:item.gameId,editionId:item.editionId,region:item.region};
+    if(item.type==='game'&&typeof item.gameId==='string'&&typeof item.editionId==='string'&&Object.hasOwn(REGION_LABELS,item.region))return {type:'game',gameId:item.gameId,editionId:item.editionId,region:item.region};
     if(item.type==='points'&&typeof item.gameId==='string'&&typeof item.packId==='string'&&REGIONS.includes(item.region))return {type:'points',gameId:item.gameId,packId:item.packId,region:item.region};
     if(item.type==='plus'&&PLUS_PLAN_IDS.includes(item.planId)&&[1,3,12].includes(Number(item.months)))return {type:'plus',planId:item.planId,months:Number(item.months)};
     return null;
@@ -88,7 +91,7 @@ if(typeof document!=='undefined'){
   function saveCart(){try{localStorage.setItem(CART_KEY,JSON.stringify(cart));}catch{}renderCart();}
   function resolveCartItem(item){
     if(item.type==='game'){
-      const game=games.find(g=>g.id===item.gameId),edition=game?.editions.find(e=>e.editionId===item.editionId);if(!game||!edition)return null;
+      const game=games.find(g=>g.id===item.gameId),edition=game?.editions.find(e=>e.editionId===item.editionId);if(!edition||!editionRegions(edition).includes(item.region))return null;
       const price=currentPrice(edition,item.region);
       return {...item,product:game.title,edition:edition.edition,regionLabel:REGION_LABELS[item.region],price,image:edition.image||game.image};
     }
@@ -155,8 +158,8 @@ if(typeof document!=='undefined'){
   async function copyValue(value,success){try{await navigator.clipboard.writeText(value);toast(success);}catch{toast('Не удалось скопировать. Открой ссылку в обычном браузере.');}}
   function initCart(){loadSavedCart();installCartButtons();renderCart();}
   function tile(game){
-    const sale=maxDiscount(game),tr=minPrice(game,'turkey'),best=tr??Infinity;
-    return `<a class="game-tile" href="${gameUrl(game)}" data-game="${escapeHtml(game.id)}" aria-label="${escapeHtml(game.title)} — выбрать издание"><div class="cover-wrap"><img src="${escapeHtml(game.image)}" alt="${escapeHtml(game.title)}" loading="lazy" decoding="async" width="400" height="400"><div class="tile-badges">${sale?`<span class="sale-badge">−${sale}% PS Store</span>`:''}<span class="edition-count">${game.editions.length} изд.</span></div></div><p class="tile-platform">${escapeHtml(game.platform||'PS5')}${Date.parse(game.releaseDate)>Date.now()?' · ПРЕДЗАКАЗ':''}</p><h3 class="tile-title">${escapeHtml(game.title)}</h3>${game.multiplayer?`<p class="coop-tile-label">${escapeHtml(game.multiplayer.label)}</p>`:''}<div class="tile-regions">${REGIONS.map(r=>{const p=tr;return `<div class="tile-region ${p===best?'best':''}"><span>${REGION_LABELS[r]}</span><strong class="${p?'':'price-on-request'} ${sale?'sale-pulse':''}">${p&&game.editions.length>1?'<small>от</small>':''}${money(p)}</strong></div>`}).join('')}</div></a>`;
+    const sale=maxDiscount(game),best=lowestPrice(game);
+    return `<a class="game-tile" href="${gameUrl(game)}" data-game="${escapeHtml(game.id)}" aria-label="${escapeHtml(game.title)} — выбрать издание"><div class="cover-wrap"><img src="${escapeHtml(game.image)}" alt="${escapeHtml(game.title)}" loading="lazy" decoding="async" width="400" height="400"><div class="tile-badges">${sale?`<span class="sale-badge">−${sale}% PS Store</span>`:''}<span class="edition-count">${game.editions.length} изд.</span></div></div><p class="tile-platform">${escapeHtml(game.platform||'PS5')}${Date.parse(game.releaseDate)>Date.now()?' · ПРЕДЗАКАЗ':''}</p><h3 class="tile-title">${escapeHtml(game.title)}</h3>${game.multiplayer?`<p class="coop-tile-label">${escapeHtml(game.multiplayer.label)}</p>`:''}<div class="tile-regions">${gameRegions(game).map(r=>{const p=minPrice(game,r);return `<div class="tile-region ${p===best?'best':''}"><span>${REGION_LABELS[r]}</span><strong class="${p?'':'price-on-request'} ${sale?'sale-pulse':''}">${p&&game.editions.length>1?'<small>от</small>':''}${money(p)}</strong></div>`}).join('')}</div></a>`;
   }
   function renderGrid(){
     const matches=filterGames(games,{query,filter,sort});$('gameGrid').innerHTML=matches.map(tile).join('');$('gameGrid').hidden=!matches.length;$('emptyState').hidden=!!matches.length;
@@ -169,11 +172,11 @@ if(typeof document!=='undefined'){
     if(!$('featureBanner'))return;
     const gta=games.find(g=>g.id==='gta-vi');if(!gta)return;
     const ultimate=gta.editions.find(e=>/ultimate/i.test(e.edition))||gta.editions[0];
-    const price=Math.min(...REGIONS.map(r=>currentPrice(ultimate,r)??Infinity));
+    const price=editionPrice(ultimate);
     const releaseStatus=Date.parse(gta.releaseDate)>Date.now() ? "ПРЕДЗАКАЗ" : "УЖЕ НА PS5";
     $('featureBanner').innerHTML=`<img class="feature-art" src="/assets/gta6-rooftop-hero.webp" alt="Джейсон и Люсия на крыше над Вайс-Сити" width="2048" height="1152" fetchpriority="high"><div class="feature-copy"><p class="eyebrow">В ЦЕНТРЕ ВНИМАНИЯ · ${releaseStatus}</p><h2>Grand Theft Auto VI</h2><p>${escapeHtml(ultimate.edition)} · ${escapeHtml(gta.release||'19 ноября')}</p><div class="feature-bottom"><span class="feature-price"><small>от</small> ${money(price)}</span><a class="button primary" href="${gameUrl(gta,ultimate)}" data-game="${gta.id}" data-edition="${ultimate.editionId}">Выбрать издание ↗</a></div></div>`;
     const picks=[{game:gta,edition:ultimate},...games.filter(g=>maxDiscount(g)>0).sort((a,b)=>maxDiscount(b)-maxDiscount(a)).slice(0,5).map(game=>({game,edition:game.editions.filter(e=>REGIONS.some(r=>activeDiscount(e,r))).sort((a,b)=>Math.min(...REGIONS.map(r=>currentPrice(a,r)??Infinity))-Math.min(...REGIONS.map(r=>currentPrice(b,r)??Infinity)))[0]}))];
-    const seg=picks.map(({game,edition})=>{const p=Math.min(...REGIONS.map(r=>currentPrice(edition,r)??Infinity));return `<a class="ticker-offer" href="${gameUrl(game,edition)}" data-game="${game.id}" data-edition="${edition.editionId}"><span>${escapeHtml(game.title)} · ${escapeHtml(edition.edition)}</span><b>${money(p)}</b></a>`}).join('');
+    const seg=picks.map(({game,edition})=>{const p=editionPrice(edition);return `<a class="ticker-offer" href="${gameUrl(game,edition)}" data-game="${game.id}" data-edition="${edition.editionId}"><span>${escapeHtml(game.title)} · ${escapeHtml(edition.edition)}</span><b>${money(p)}</b></a>`}).join('');
     $('tickerTrack').innerHTML=`<div class="ticker-segment">${seg}</div><div class="ticker-segment" aria-hidden="true">${seg.replaceAll('<a ','<a tabindex="-1" ')}</div>`;$('offersStrip').hidden=false;
   }
   function detailShell(game){
@@ -183,14 +186,15 @@ if(typeof document!=='undefined'){
   }
   function renderEdition(){
     const game=selectedGame,edition=selectedEdition;
+    if(!editionRegions(edition).includes(selectedRegion))selectedRegion=editionRegions(edition)[0];
     const cover=$('detailCover');cover.src=edition.image||game.image;cover.alt=`${game.title} — ${edition.edition}`;
-    $('editionList').innerHTML=game.editions.map(e=>{const p=Math.min(...REGIONS.map(r=>currentPrice(e,r)??Infinity)),discount=Math.max(...REGIONS.map(r=>activeDiscount(e,r)?.percent||0));return `<button class="edition-choice ${e.editionId===edition.editionId?'selected':''}" data-select-edition="${escapeHtml(e.editionId)}" aria-pressed="${e.editionId===edition.editionId}"><img class="edition-thumb" src="${escapeHtml(e.image||game.image)}" alt="" width="68" height="68" loading="lazy"><span><span class="edition-name">${escapeHtml(e.edition)}</span><span class="edition-summary">${escapeHtml(e.summary||'Полная игра')}</span></span><span class="edition-from">${Number.isFinite(p)?`<small>от</small>${money(p)}`:`<span class="edition-stock">${escapeHtml(e.availabilityLabel||'Уточнить цену')}</span>`}${discount?`<span class="sale-badge">−${discount}% в PS Store</span>`:''}</span></button>`}).join('');
+    $('editionList').innerHTML=game.editions.map(e=>{const p=editionPrice(e),discount=Math.max(...editionRegions(e).map(r=>activeDiscount(e,r)?.percent||0));return `<button class="edition-choice ${e.editionId===edition.editionId?'selected':''}" data-select-edition="${escapeHtml(e.editionId)}" aria-pressed="${e.editionId===edition.editionId}"><img class="edition-thumb" src="${escapeHtml(e.image||game.image)}" alt="" width="68" height="68" loading="lazy"><span><span class="edition-name">${escapeHtml(e.edition)}</span><span class="edition-summary">${escapeHtml(e.summary||'Полная игра')}</span></span><span class="edition-from">${Number.isFinite(p)?`<small>от</small>${money(p)}`:`<span class="edition-stock">${escapeHtml(e.availabilityLabel||'Уточнить цену')}</span>`}${discount?`<span class="sale-badge">−${discount}% в PS Store</span>`:''}</span></button>`}).join('');
     renderPurchase();
   }
   function renderPurchase(){
     const game=selectedGame,e=selectedEdition;
     const sale=activeDiscount(e,selectedRegion),price=currentPrice(e,selectedRegion),unavailable=e.availability?.[selectedRegion]==='unavailable';
-    $('purchasePanel').innerHTML=`<p class="purchase-kicker">${escapeHtml(game.title)}</p><h3>${escapeHtml(e.edition)}</h3><div class="region-options" role="group" aria-label="Регион аккаунта">${REGIONS.map(r=>{const p=currentPrice(e,r),discount=activeDiscount(e,r),old=e.oldPrices?.[r];return `<button class="region-option ${r===selectedRegion?'selected':''}" data-region="${r}" aria-pressed="${r===selectedRegion}"><span class="region-label">${REGION_LABELS[r]}</span><strong class="${e.availability?.[r]==='unavailable'?'unavailable-price':p?'':'price-on-request'}">${e.availability?.[r]==='unavailable'?'Недоступно':money(p)}</strong>${discount&&old>p?`<del>${money(old)}</del>`:''}${discount?`<span class="sale-badge">−${discount.percent}% в PS Store</span>`:''}</button>`}).join('')}</div>${sale?`<p class="sale-timing">Скидка в PS Store до ${new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(sale.endsAt))}</p>`:''}${unavailable?`<p class="availability-note">${escapeHtml(e.availabilityLabel||'Сейчас недоступно')}</p>`:''}<a class="button primary order-cta" href="${CONTACT_URL}" target="_blank" rel="noopener" id="gameOrder">${price?'Заказать за '+money(price):unavailable?'Уточнить варианты в Telegram':'Уточнить цену в Telegram'} ↗</a><p class="order-context">${REGION_LABELS[selectedRegion]} · ${escapeHtml(e.edition)}<br>Детали заказа скопируем для отправки в чат.</p><div class="edition-includes"><h4>Что входит</h4><ul>${(e.features?.length?e.features:['Полная версия игры']).map(f=>`<li>${escapeHtml(f)}</li>`).join('')}</ul></div>${e.notice?`<p class="edition-notice">${escapeHtml(e.notice)}</p>`:''}<button class="order-copy" id="copyOrder">Скопировать заказ</button>`;
+    $('purchasePanel').innerHTML=`<p class="purchase-kicker">${escapeHtml(game.title)}</p><h3>${escapeHtml(e.edition)}</h3><div class="region-options" role="group" aria-label="Регион аккаунта">${editionRegions(e).map(r=>{const p=currentPrice(e,r),discount=activeDiscount(e,r),old=e.oldPrices?.[r];return `<button class="region-option ${r===selectedRegion?'selected':''}" data-region="${r}" aria-pressed="${r===selectedRegion}"><span class="region-label">${REGION_LABELS[r]}</span><strong class="${e.availability?.[r]==='unavailable'?'unavailable-price':p?'':'price-on-request'}">${e.availability?.[r]==='unavailable'?'Недоступно':money(p)}</strong>${discount&&old>p?`<del>${money(old)}</del>`:''}${discount?`<span class="sale-badge">−${discount.percent}% в PS Store</span>`:''}</button>`}).join('')}</div>${sale?`<p class="sale-timing">Скидка в PS Store до ${new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(sale.endsAt))}</p>`:''}${unavailable?`<p class="availability-note">${escapeHtml(e.availabilityLabel||'Сейчас недоступно')}</p>`:''}<a class="button primary order-cta" href="${CONTACT_URL}" target="_blank" rel="noopener" id="gameOrder">${price?'Заказать за '+money(price):unavailable?'Уточнить варианты в Telegram':'Уточнить цену в Telegram'} ↗</a><p class="order-context">${REGION_LABELS[selectedRegion]} · ${escapeHtml(e.edition)}<br>Детали заказа скопируем для отправки в чат.</p><div class="edition-includes"><h4>Что входит</h4><ul>${(e.features?.length?e.features:['Полная версия игры']).map(f=>`<li>${escapeHtml(f)}</li>`).join('')}</ul></div>${e.notice?`<p class="edition-notice">${escapeHtml(e.notice)}</p>`:''}<button class="order-copy" id="copyOrder">Скопировать заказ</button>`;
     const orderButton=$('gameOrder');
     if(orderButton){const actions=document.createElement('div');actions.className='purchase-actions';const add=document.createElement('button');add.className='button secondary';add.id='addGameToCart';add.type='button';add.textContent='+ В корзину';orderButton.parentNode.insertBefore(actions,orderButton);actions.append(add,orderButton);addOrderGuide(actions);}
     renderMobileOrder();
@@ -205,7 +209,7 @@ if(typeof document!=='undefined'){
     if(!section||!points||!selectedPoints)return;
     section.innerHTML=`<div class="points-layout"><div class="points-grid" role="group" aria-label="Номиналы FC Points">${points.packs.map(p=>`<button class="point-choice ${p.id===selectedPoints.id?'selected':''}" data-select-points="${escapeHtml(p.id)}" aria-pressed="${p.id===selectedPoints.id}"><strong>${escapeHtml(p.label)}</strong><span><i>🇹🇷 Турция</i><b>${money(p.prices.turkey)}</b></span></button>`).join('')}</div><aside class="points-panel"><p class="purchase-kicker">EA SPORTS FC 27</p><h3>${escapeHtml(selectedPoints.label)}</h3><div class="region-options" role="group" aria-label="Регион аккаунта для FC Points">${REGIONS.map(r=>`<button class="region-option ${r===selectedPointsRegion?'selected':''}" data-points-region="${r}" aria-pressed="${r===selectedPointsRegion}"><span class="region-label">${REGION_LABELS[r]}</span><strong class="${selectedPoints.prices[r]?'':'price-on-request'}">${money(selectedPoints.prices[r])}</strong></button>`).join('')}</div><div class="purchase-actions"><button class="button secondary" type="button" id="addPointsToCart">+ В корзину</button><a class="button primary order-cta" href="${CONTACT_URL}" target="_blank" rel="noopener" id="pointsOrder">${selectedPoints.prices[selectedPointsRegion]?'Заказать':'Уточнить цену'} ↗</a></div><p class="order-context">${REGION_LABELS[selectedPointsRegion]} · ${escapeHtml(selectedPoints.label)} · ${money(selectedPoints.prices[selectedPointsRegion])}<br>Выбранный номинал скопируем для отправки в чат.</p><button class="order-copy" id="copyPointsOrder">Скопировать заказ</button></aside></div>`;
   }
-  function orderText(){return `Привет! Хочу заказать ${selectedGame.title}, ${selectedEdition.edition}. Регион: Турция. Цена на сайте: ${money(currentPrice(selectedEdition,selectedRegion))}. ${location.origin}${gameUrl(selectedGame,selectedEdition)}`;}
+  function orderText(){return `Привет! Хочу заказать ${selectedGame.title}, ${selectedEdition.edition}. Регион: ${REGION_LABELS[selectedRegion]}. Цена на сайте: ${money(currentPrice(selectedEdition,selectedRegion))}. ${location.origin}${gameUrl(selectedGame,selectedEdition)}`;}
   function pointsOrderText(){return `Привет! Хочу заказать ${selectedPoints.label} для EA SPORTS FC 27. Регион аккаунта: Турция. Цена на сайте: ${money(selectedPoints.prices[selectedPointsRegion])}. ${location.origin}${gameUrl(selectedGame)}#fcPoints`;}
   function selectRoute({scroll=true}={}){
     const params=new URLSearchParams(location.search),pathGame=location.pathname.match(/^\/games\/([^/]+)\/?$/),id=pathGame?.[1]||params.get('game');
@@ -219,11 +223,11 @@ if(typeof document!=='undefined'){
     if(!game){$('detailView').innerHTML='<a class="back-link" href="/catalog/" data-back>← Все игры</a><div class="empty-state"><h1>Игра не найдена</h1><p>Вернись в каталог или напиши нам — найдём нужное издание.</p><a class="button primary" href="'+CONTACT_URL+'" target="_blank" rel="noopener">Написать ↗</a></div>';return;}
     selectedGame=game;
     const match=game.editions.find(e=>e.editionId===params.get('edition'));
-    selectedEdition=match||game.editions.filter(e=>REGIONS.some(r=>currentPrice(e,r))).sort((a,b)=>Math.min(...REGIONS.map(r=>currentPrice(a,r)??Infinity))-Math.min(...REGIONS.map(r=>currentPrice(b,r)??Infinity)))[0]||game.editions[0];
+    selectedEdition=match||game.editions.filter(e=>Number.isFinite(editionPrice(e))).sort((a,b)=>editionPrice(a)-editionPrice(b))[0]||game.editions[0];
     const requestedRegion=params.get('region');
-    selectedRegion=REGIONS.includes(requestedRegion)&&selectedEdition.availability?.[requestedRegion]!=='unavailable'
+    selectedRegion=editionRegions(selectedEdition).includes(requestedRegion)&&selectedEdition.availability?.[requestedRegion]!=='unavailable'
       ?requestedRegion
-      :REGIONS.reduce((a,b)=>(currentPrice(selectedEdition,a)??Infinity)<=(currentPrice(selectedEdition,b)??Infinity)?a:b);
+      :editionRegions(selectedEdition).reduce((a,b)=>(currentPrice(selectedEdition,a)??Infinity)<=(currentPrice(selectedEdition,b)??Infinity)?a:b);
     document.title=`${game.title} — издания и цены | БРАЗКА`;detailShell(game);if(scroll)window.scrollTo(0,0);
   }
   function navigateGame(id,edition){if(!$('storeView').hidden)catalogScroll=window.scrollY;const g=games.find(g=>g.id===id);if(!g)return;history.pushState({game:id},'',gameUrl(g,g.editions.find(e=>e.editionId===edition)));selectRoute();$('detailView').querySelector('h1')?.focus({preventScroll:true});}

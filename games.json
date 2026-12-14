@@ -209,8 +209,9 @@
           "imageRole": "MASTER",
           "platform": "PS5",
           "prices": {
-            "india": null,
-            "turkey": 8800
+            "india": 9000,
+            "poland": 9000,
+            "turkey": 9000
           },
           "pricingBasis": {
             "india": {
@@ -255,7 +256,7 @@
               "price": 8200,
               "verifiedAt": "2026-11-05T01:59:25Z",
               "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
-              "publishedPrice": 8800
+              "publishedPrice": 9000
             }
           },
           "release": "19 ноября 2026",
@@ -275,9 +276,16 @@
             "turkey": "2026-11-05T01:59:25Z"
           },
           "availability": {
-            "turkey": "available"
+            "turkey": "available",
+            "india": "available",
+            "poland": "available"
           },
-          "releaseDate": "2026-11-18T21:00:00Z"
+          "releaseDate": "2026-11-18T21:00:00Z",
+          "regions": [
+            "turkey",
+            "india",
+            "poland"
+          ]
         },
         {
           "discounts": {},
@@ -298,7 +306,7 @@
           "platform": "PS5",
           "prices": {
             "india": null,
-            "turkey": 11300
+            "turkey": 10700
           },
           "pricingBasis": {
             "india": {
@@ -346,7 +354,7 @@
               "price": 9900,
               "verifiedAt": "2026-11-05T01:59:25Z",
               "supplierUrl": "https://plati.market/seller/cnljaycee/1091690/?id_r=23800",
-              "publishedPrice": 11300
+              "publishedPrice": 10700
             }
           },
           "release": "19 ноября 2026",

@@ -15,14 +15,18 @@ def price(g):
  vals=[e.get('prices',{}).get('turkey') for e in g['editions'] if e.get('availability',{}).get('turkey')!='unavailable' and (not e.get('discounts',{}).get('turkey',{}).get('endsAt') or datetime.fromisoformat(e['discounts']['turkey']['endsAt'].replace('Z','+00:00'))>now)]
  vals=[p for p in vals if isinstance(p,(int,float)) and p>0]
  return 'от '+f'{min(vals):,.0f}'.replace(',','\u202f')+' ₽' if vals else 'Уточнить цену'
+def regions(g):
+ labels={'turkey':'🇹🇷 Турция','india':'🇮🇳 Индия','poland':'🇵🇱 Польша'}
+ return ' · '.join(labels[r] for r in dict.fromkeys(r for e in g['editions'] for r in e.get('regions',['turkey'])))
 def card(g,pre=False):
- return '<a class="home-game" href="/games/'+g['id']+'/" data-home-game="'+g['id']+'"><div class="home-cover"><img src="'+esc(g['image'],quote=True)+'" alt="'+esc(g['title'],quote=True)+'" width="400" height="400" loading="lazy">'+('<span class="home-badge">Предзаказ</span>' if pre else '')+'</div><p class="home-platform">'+esc(g.get('platform','PS5'))+'</p><h3>'+esc(g['title'])+'</h3><div class="home-game-bottom"><span data-home-price>'+price(g)+'</span><span class="home-select">Выбрать →</span></div><small>🇹🇷 Турция</small></a>'
+ return '<a class="home-game" href="/games/'+g['id']+'/" data-home-game="'+g['id']+'"><div class="home-cover"><img src="'+esc(g['image'],quote=True)+'" alt="'+esc(g['title'],quote=True)+'" width="400" height="400" loading="lazy">'+('<span class="home-badge">Предзаказ</span>' if pre else '')+'</div><p class="home-platform">'+esc(g.get('platform','PS5'))+'</p><h3>'+esc(g['title'])+'</h3><div class="home-game-bottom"><span data-home-price>'+price(g)+'</span><span class="home-select">Выбрать →</span></div><small>'+regions(g)+'</small></a>'
 def shelf(title,kind,picks):
  if not picks:return ''
  return '<section class="home-shelf shell"><div class="home-section-heading"><h2>'+title+'</h2><a href="/catalog/?filter='+kind+'">Смотреть все →</a></div><div class="home-shelf-track">'+''.join(card(g,kind=='preorder') for g in picks[:4])+'</div></section>'
 new=sorted([g for g in games if now-timedelta(days=30)<=release(g)<=now],key=lambda g:release(g),reverse=True)
 pre=sorted([g for g in games if release(g)>now],key=lambda g:(g['id']!='gta-vi',g.get('priority',99),release(g)))
-hero='''<section class="home-hero shell" aria-labelledby="homeTitle"><img src="/assets/gta6-rooftop-hero.webp" alt="Джейсон и Люсия на крыше над Вайс-Сити — арт Rockstar Games" width="2048" height="1152" fetchpriority="high"><div class="home-hero-copy"><p class="eyebrow">В ЦЕНТРЕ ВНИМАНИЯ · УЖЕ НА PS5</p><h1 id="homeTitle"><img class="home-hero-logo" src="/assets/gta6-logo.png" alt="Grand Theft Auto VI" width="580" height="440"></h1><p class="home-hero-price">от 8 800 ₽</p><div class="home-hero-actions"><a class="button primary" href="/games/gta-vi/">Смотреть игру →</a></div></div></section>'''
+hero='''<section class="home-hero shell" aria-labelledby="homeTitle"><img src="/assets/gta6-rooftop-hero.webp" alt="Джейсон и Люсия на крыше над Вайс-Сити — арт Rockstar Games" width="2048" height="1152" fetchpriority="high"><div class="home-hero-copy"><p class="eyebrow">В ЦЕНТРЕ ВНИМАНИЯ · УЖЕ НА PS5</p><h1 id="homeTitle"><img class="home-hero-logo" src="/assets/gta6-logo.png" alt="Grand Theft Auto VI" width="580" height="440"></h1><p class="home-hero-price">{gta_price}</p><div class="home-hero-actions"><a class="button primary" href="/games/gta-vi/">Смотреть игру →</a></div></div></section>'''
+hero=hero.replace('{gta_price}',price(next(g for g in games if g['id']=='gta-vi')))
 primary_links='''<nav class="home-primary-links shell" aria-label="Игры и подписки">
   <a href="/catalog/"><span><strong>Каталог игр</strong><small>PS4 и PS5</small></span><span aria-hidden="true">→</span></a>
   <a class="home-primary-plus" href="#plus"><span><strong>PS Plus</strong><small id="homePlusFrom">Сравнить тарифы</small></span><span aria-hidden="true">↓</span></a>
@@ -40,7 +44,7 @@ s=re.sub(r'(<meta property="og:url" content=")[^"]*',r'\g<1>https://brazka.shop/
 s=re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*',r'\g<1>BRAZKA — игры PlayStation и PS Plus',s)
 s=s.replace('href="#catalog"','href="/catalog/"')
 s=s.replace('href="/">Главная','href="/" aria-current="page">Главная')
-s=re.sub(r'storefront[.]js[?]v=[^"]+', 'storefront.js?v=plus-bf26', s, count=1)
+s=re.sub(r'storefront[.]js[?]v=[^"]+', 'storefront.js?v=gta-regions1', s, count=1)
 s=s.replace('</body>','<aside class="home-plus-dock" id="homePlusDock" hidden aria-label="Оформить PlayStation Plus"><img src="/assets/psplus-icon.png" alt="" width="32" height="32"><div><strong>PS Plus</strong><small>Essential · Extra · Deluxe</small></div><a class="button primary" href="#plus">Оформить →</a></aside></body>')
 s=s.replace('</head>','<script>if(location.hash==="#catalog")location.replace("/catalog/"+location.search);</script></head>')
 s=s.replace('</body>','<script src="/home.js?v=2" defer></script></body>')
