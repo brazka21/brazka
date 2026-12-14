@@ -50,7 +50,7 @@ base=re.sub(r'<div class="game-grid" id="gameGrid" aria-live="polite">.*?</div>\
 base=base.replace('Для каталога включи JavaScript или','Чтобы оформить заказ,')
 base=base.replace('href="./"','href="/"')
 base=re.sub(r'(href|src)="(assets/|storefront\.)',r'\1="/\2',base)
-base=re.sub(r'storefront\.js\?v=[^"\']+','storefront.js?v=gta-regions1',base)
+base=re.sub(r'storefront\.js\?v=[^"\']+','storefront.js?v=gta-media1',base)
 base=re.sub(r'storefront\.css\?v=[^"\']+','storefront.css?v=order-guide1',base)
 if 'mc.yandex.ru/metrika/tag.js?id=112697107' not in base:
  base=base.replace('</head>', '''<!-- Yandex.Metrika counter -->
@@ -88,6 +88,9 @@ def page(path,title,desc,content=None,subset=None,image=None,schemas=None):
   start=s.index('<div class="game-grid" id="gameGrid"');end=s.index('<div class="empty-state"',start)
   s=s[:start]+'<div class="game-grid" id="gameGrid" aria-live="polite">'+''.join(tile(g) for g in subset)+'</div>'+s[end:]
  schema={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Каталог игр','item':'https://brazka.shop/catalog/'},{'@type':'ListItem','position':2,'name':title,'item':'https://brazka.shop'+path}]}
+ if path=='/games/gta-vi/':
+  s=s.replace('</head>','<link rel="stylesheet" href="/assets/gta-vi/media.css">\n</head>')
+  s=s.replace('</body>','<script src="/assets/gta-vi/media.js" defer></script>\n</body>')
  structured=[schema]+(schemas or [])
  scripts=''.join('<script type="application/ld+json">'+json.dumps(item,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>' for item in structured)
  s=s.replace('</head>',scripts+'</head>')
@@ -110,7 +113,9 @@ for g in games.values():
    sale=e.get('discounts',{}).get(region)
    if sale and sale.get('endsAt'):offer['priceValidUntil']=sale['endsAt'][:10]
    offers.append(offer)
- details+='</div>'+nav
+ details+='</div>'
+ if g['id']=='gta-vi':details+=(R/'scripts/partials/gta-vi-media.html').read_text()
+ details+=nav
  product={'@context':'https://schema.org','@type':'Product','name':g['title'],'description':g.get('description',''),'image':[g['image']],'url':'https://brazka.shop'+url(g),'category':'Цифровые игры PlayStation','offers':offers}
  page(url(g),g['title']+' — купить для PlayStation, издания',g.get('description','')+(' Регионы аккаунта: Турция, Индия, Польша.' if len(game_regions(g))>1 else ' Издания для Турции.')+' Заказ через Telegram.',details,image=g['image'],schemas=[product])
 for mode,(slug,title,desc) in collections.items():page('/collections/'+slug+'/',title,desc,subset=[g for g in games.values() if g.get('multiplayer',{}).get(mode)])

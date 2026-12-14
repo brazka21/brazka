@@ -44,7 +44,7 @@ s=re.sub(r'(<meta property="og:url" content=")[^"]*',r'\g<1>https://brazka.shop/
 s=re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*',r'\g<1>BRAZKA — игры PlayStation и PS Plus',s)
 s=s.replace('href="#catalog"','href="/catalog/"')
 s=s.replace('href="/">Главная','href="/" aria-current="page">Главная')
-s=re.sub(r'storefront[.]js[?]v=[^"]+', 'storefront.js?v=gta-regions1', s, count=1)
+s=re.sub(r'storefront[.]js[?]v=[^"]+', 'storefront.js?v=gta-media1', s, count=1)
 s=s.replace('</body>','<aside class="home-plus-dock" id="homePlusDock" hidden aria-label="Оформить PlayStation Plus"><img src="/assets/psplus-icon.png" alt="" width="32" height="32"><div><strong>PS Plus</strong><small>Essential · Extra · Deluxe</small></div><a class="button primary" href="#plus">Оформить →</a></aside></body>')
 s=s.replace('</head>','<script>if(location.hash==="#catalog")location.replace("/catalog/"+location.search);</script></head>')
 s=s.replace('</body>','<script src="/home.js?v=2" defer></script></body>')
